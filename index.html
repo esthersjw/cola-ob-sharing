@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>做自媒体,先找到自己 - ESTHER不二 分享会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,900;1,9..144,400;1,9..144,700;1,9..144,900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #2B7FD8;
+  --blue-deep: #1E5BA8;
+  --yellow: #F4D758;
+  --yellow-soft: #FFF3CD;
+  --red: #E84A5F;
+  --cream: #fefcf6;
+  --cream-dark: #faf6eb;
+  --ink: #1A1A2E;
+  --ink-light: #4A4A5A;
+  --ink-faint: #8A8A9A;
+  --blue-10: rgba(43, 127, 216, 0.1);
+  --yellow-30: rgba(244, 215, 88, 0.3);
+  --red-10: rgba(232, 74, 95, 0.08);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --section-gap: clamp(80px, 12vh, 160px);
+  --block-gap: clamp(40px, 6vw, 80px);
+}
+
+::selection {
+  background: var(--yellow);
+  color: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.8;
+  font-weight: 400;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 4vw, 60px);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 0.6fr;
+  align-items: center;
+  gap: 48px;
+  padding: clamp(48px, 8vh, 80px) clamp(24px, 4vw, 60px);
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero-text {
+  position: relative;
+}
+
+.hero-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: var(--blue);
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.hero-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  line-height: 1.15;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+
+.hero-title .highlight-yellow {
+  background: linear-gradient(to top, rgba(244,215,88,0.5) 40%, transparent 40%);
+  padding: 0 4px;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--ink-light);
+  line-height: 1.9;
+  max-width: 540px;
+  margin-bottom: 40px;
+}
+
+.hero-identity {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-identity span {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hero-identity .tag-blue {
+  background: var(--blue-10);
+  color: var(--blue);
+  border: 1px solid rgba(43, 127, 216, 0.2);
+}
+
+.hero-identity .tag-yellow {
+  background: var(--yellow-30);
+  color: #8a7520;
+  border: 1px solid rgba(244, 215, 88, 0.4);
+}
+
+.hero-identity .tag-red {
+  background: var(--red-10);
+  color: var(--red);
+  border: 1px solid rgba(232, 74, 95, 0.15);
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 600px;
+}
+
+.hero-flip-card {
+  width: clamp(180px, 22vw, 260px);
+  height: clamp(240px, 30vw, 340px);
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.hero-flip-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.hero-flip-front,
+.hero-flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.hero-flip-front {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-flip-front img {
+  width: clamp(180px, 22vw, 260px);
+  height: clamp(180px, 22vw, 260px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--yellow);
+  box-shadow: 0 12px 48px rgba(43, 127, 216, 0.12);
+}
+
+.hero-flip-back {
+  transform: rotateY(180deg);
+  border-radius: 20px;
+  overflow: visible;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.hero-flip-back img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+.hero-flip-hint {
+  font-family: 'Caveat', cursive;
+  font-size: 0.9rem;
+  color: var(--blue);
+  margin-top: 12px;
+  opacity: 0.7;
+}
+
+.hero-name {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-top: 24px;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* Closing: left list + right QR */
+.closing-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: center;
+}
+
+.closing-qr {
+  width: 280px;
+  height: auto;
+  border-radius: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ===== CORE MESSAGE CALLOUT (after hero) ===== */
+.core-message {
+  position: relative;
+  max-width: 1300px;
+  margin: -40px auto 0;
+  padding: 0 clamp(24px, 4vw, 60px) clamp(60px, 8vh, 100px);
+}
+
+.core-message-inner {
+  position: relative;
+  padding: 32px 40px 32px 80px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.04);
+}
+
+.core-message-inner::before {
+  content: '\201C';
+  position: absolute;
+  top: 12px;
+  left: 24px;
+  font-family: 'Fraunces', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--yellow);
+  opacity: 0.8;
+}
+
+.core-message-inner .msg-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.core-message-inner .msg-body {
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.9;
+}
+
+.core-message-inner .msg-body strong {
+  color: var(--ink);
+}
+
+.core-message-badge {
+  position: absolute;
+  top: -12px;
+  right: 32px;
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--cream);
+  padding: 0 10px;
+}
+
+/* ===== SECTION BASICS ===== */
+section {
+  padding-top: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}
+
+.bg-cream { background: var(--cream); }
+.bg-warm { background: var(--cream-dark); }
+
+.section-header-block {
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.section-number {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--blue);
+  opacity: 0.3;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.section-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.section-lead {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--ink-light);
+  max-width: 640px;
+  margin-top: 16px;
+  line-height: 1.9;
+}
+
+/* ===== OPENING - EDITORIAL STRIPE ===== */
+.opening-grid {
+  display: grid;
+  grid-template-columns: 0.45fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+.opening-sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.opening-sidebar .big-label {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--blue);
+  opacity: 0.15;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.opening-sidebar .sidebar-note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  color: var(--ink-light);
+}
+
+.opening-content h3 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.opening-content p {
+  margin-bottom: 16px;
+  color: var(--ink-light);
+  line-height: 1.9;
+}
+
+/* Custom list: diamond markers */
+.leverage-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+
+.leverage-list li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 14px;
+  color: var(--ink-light);
+  line-height: 1.8;
+}
+
+.leverage-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  background: var(--yellow);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* 1E-B: Editorial Quote 杂志大引号 */
+.quote-editorial {
+  position: relative;
+  padding: 48px 32px 28px 72px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.04);
+  margin: 24px 0;
+}
+.quote-editorial::before {
+  content: '\201C';
+  position: absolute;
+  top: 12px;
+  left: 24px;
+  font-family: 'Fraunces', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--yellow);
+  opacity: 0.8;
+}
+.quote-editorial .quote-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.quote-editorial .quote-desc {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.9;
+}
+
+/* 1E-D: Highlighter 荧光笔高亮 */
+.quote-highlight {
+  padding: 24px 28px;
+  position: relative;
+  margin: 24px 0;
+}
+.quote-highlight .quote-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+  display: inline;
+  background: linear-gradient(to top, rgba(244,215,88,0.5) 45%, transparent 45%);
+  line-height: 1.8;
+  padding: 2px 4px;
+}
+.quote-highlight .quote-desc {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.9;
+  margin-top: 16px;
+}
+
+/* ===== WHO AM I - Scrolling Parallax (s5) ===== */
+.s5-wrapper {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: var(--section-gap) 0;
+}
+.s5-sticky-title {
+  position: sticky;
+  top: 60px;
+  z-index: 2;
+  padding: 40px 0 0;
+}
+.s5-sticky-title h2 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  color: var(--ink);
+}
+.s5-content {
+  position: relative;
+  z-index: 3;
+  padding-top: 60px;
+}
+.s5-quote {
+  font-size: 1rem;
+  color: var(--ink-light);
+  max-width: 640px;
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s var(--ease-out);
+}
+.s5-quote.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.s5-career {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+.s5-career-item {
+  position: relative;
+  padding-left: 140px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+}
+.s5-career-year {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: var(--blue);
+  opacity: 0.12;
+  font-weight: 700;
+  line-height: 1;
+}
+.s5-career-text {
+  font-size: 0.95rem;
+  color: var(--ink-light);
+}
+.s5-career-text strong {
+  color: var(--ink);
+}
+.s5-curve {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  transition: stroke-dashoffset 2s var(--ease-out);
+}
+.s5-curve.animated {
+  stroke-dashoffset: 0;
+}
+
+/* ===== PART 1 - FIND YOURSELF ===== */
+.find-yourself-hero {
+  margin-bottom: var(--block-gap);
+}
+
+.find-yourself-hero .big-statement {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.4;
+  max-width: 800px;
+}
+
+.find-yourself-hero .big-statement .accent {
+  color: var(--blue);
+}
+
+/* Four circles */
+.four-circles {
+  display: flex;
+  gap: clamp(32px, 6vw, 80px);
+  flex-wrap: wrap;
+  margin: 32px 0;
+}
+
+.four-circles .circle-item {
+  text-align: center;
+}
+
+.four-circles .circle-dot {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+}
+
+.four-circles .circle-label {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+}
+
+/* Six questions grid - custom styled */
+.six-q-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 32px;
+  max-width: 800px;
+}
+
+.six-q-grid li {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: white;
+  position: relative;
+  padding-left: 48px;
+}
+
+.six-q-grid li .q-num {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--blue);
+  opacity: 0.5;
+}
+
+/* ===== PART 2 - TOPIC SELECTION ===== */
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.topic-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.source-block {
+  padding: 24px 28px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.source-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--blue));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.source-block:hover::before {
+  opacity: 1;
+}
+
+.source-block h4 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--blue);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.source-block ul {
+  list-style: none;
+  padding: 0;
+}
+
+.source-block ul li {
+  color: var(--ink-light);
+  line-height: 1.8;
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.source-block ul li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  background: var(--yellow);
+  border-radius: 50%;
+}
+
+.topic-criteria {
+  position: sticky;
+  top: 80px;
+}
+
+.topic-criteria h3 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+}
+
+.criteria-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.criteria-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--blue);
+  opacity: 0.6;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.criteria-item p {
+  color: var(--ink-light);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.criteria-item strong {
+  color: var(--ink);
+}
+
+/* Topic maintenance: 1E-D Highlighter style */
+.topic-highlight-block {
+  margin-top: var(--block-gap);
+  padding: 28px 32px;
+  position: relative;
+}
+.topic-highlight-block .quote-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  display: inline;
+  background: linear-gradient(to top, rgba(244,215,88,0.5) 45%, transparent 45%);
+  line-height: 1.8;
+  padding: 2px 4px;
+}
+.topic-highlight-block .quote-desc {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.9;
+  margin-top: 16px;
+}
+.topic-highlight-block ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+}
+.topic-highlight-block ul li {
+  color: var(--ink-light);
+  line-height: 1.8;
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+.topic-highlight-block ul li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  background: var(--yellow);
+  border-radius: 50%;
+}
+
+/* ===== PART 3 - WORK + CONTENT - TIMELINE ===== */
+.timeline-section {
+  position: relative;
+}
+
+.timeline-axis {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(43, 127, 216, 0.15);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: clamp(48px, 8vw, 80px);
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  background: var(--yellow);
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.timeline-item:nth-child(even)::before {
+  background: var(--blue);
+}
+
+.timeline-item .tl-content {
+  padding: 28px 32px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+}
+
+.timeline-item:nth-child(odd) .tl-content {
+  grid-column: 1;
+  text-align: left;
+}
+
+.timeline-item:nth-child(odd) .tl-spacer {
+  grid-column: 2;
+}
+
+.timeline-item:nth-child(even) .tl-spacer {
+  grid-column: 1;
+}
+
+.timeline-item:nth-child(even) .tl-content {
+  grid-column: 2;
+}
+
+.tl-content h3 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.tl-content p {
+  color: var(--ink-light);
+  line-height: 1.8;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.tl-content strong {
+  color: var(--ink);
+}
+
+.tl-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.tl-content ul li {
+  padding-left: 20px;
+  position: relative;
+  color: var(--ink-light);
+  line-height: 1.8;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.tl-content ul li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+/* ===== PART 4 - MY SYSTEM ===== */
+.system-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  background: var(--cream-dark);
+  border-radius: 14px;
+  margin-bottom: var(--block-gap);
+  border: 1px solid rgba(43, 127, 216, 0.1);
+}
+
+.system-flow span {
+  display: inline-block;
+  padding: 8px 16px;
+  background: white;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.system-flow .flow-arrow {
+  color: var(--blue);
+  font-size: 1.2rem;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.system-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.sys-card {
+  padding: clamp(24px, 4vw, 36px);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.sys-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--blue));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sys-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(43, 127, 216, 0.08);
+}
+
+.sys-card:hover::before {
+  opacity: 1;
+}
+
+.sys-card .card-icon {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.sys-card h4 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.sys-card p, .sys-card li {
+  color: var(--ink-light);
+  line-height: 1.8;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.sys-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sys-card ul li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.sys-card ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-size: 0.85rem;
+}
+
+.sys-card p strong {
+  color: var(--ink);
+}
+
+/* ===== PART 5 - MINDSET (Accordion) ===== */
+.mindset-grid {
+  display: grid;
+  grid-template-columns: 0.4fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+.mindset-sticky {
+  position: sticky;
+  top: 100px;
+}
+
+.mindset-sticky .big-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: var(--blue);
+  opacity: 0.12;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.mindset-sticky .caveat-note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  color: var(--ink-light);
+}
+
+.mindset-accordion .accordion-item {
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+}
+.mindset-accordion .accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  cursor: pointer;
+  user-select: none;
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.mindset-accordion .accordion-header:hover { color: var(--blue); }
+.mindset-accordion .accordion-arrow {
+  width: 20px; height: 20px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.mindset-accordion .accordion-arrow svg { display: block; }
+.mindset-accordion .accordion-item.open .accordion-arrow { transform: rotate(90deg); }
+.mindset-accordion .accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding-left: 32px;
+}
+.mindset-accordion .accordion-item.open .accordion-body { max-height: 600px; }
+.mindset-accordion .accordion-body-inner {
+  padding-bottom: 20px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--ink-light);
+}
+.mindset-accordion .accordion-item.danger .accordion-body-inner {
+  border-left: 3px solid var(--red);
+  padding-left: 16px;
+}
+.mindset-accordion .accordion-item.positive .accordion-body-inner {
+  border-left: 3px solid var(--blue);
+  padding-left: 16px;
+}
+.mindset-accordion .accordion-body-inner strong {
+  color: var(--ink);
+}
+
+/* ===== PART 6 - VIRAL CONTENT ===== */
+.viral-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(40px, 6vw, 72px);
+  align-items: center;
+}
+
+.viral-main h3 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.viral-main p {
+  color: var(--ink-light);
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+
+.viral-pullquote {
+  position: relative;
+  padding: 36px 40px;
+  background: var(--cream-dark);
+  border-radius: 16px;
+  border: 2px solid var(--yellow);
+}
+
+.viral-pullquote::before {
+  content: '"';
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 5rem;
+  color: var(--yellow);
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.viral-pullquote p {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.viral-pullquote .small-note {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin-top: 12px;
+}
+
+/* ===== PART 7 - THREE CHAIRS ===== */
+.s2-section { background: var(--cream-dark); padding: var(--section-gap) 0; }
+.s2-room {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 48px;
+  padding: 60px 0;
+  position: relative;
+}
+.s2-room::before {
+  content: '';
+  position: absolute;
+  bottom: 40px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(26,26,46,0.08), transparent);
+}
+.s2-chair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  perspective: 800px;
+}
+.s2-chair-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+  transition: transform 0.3s var(--ease-out);
+}
+.s2-chair:hover .s2-chair-icon { transform: scale(1.1); }
+.s2-chair-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+.s2-chair:nth-child(1) .s2-chair-label { background: rgba(43,127,216,0.1); color: var(--blue); }
+.s2-chair:nth-child(2) .s2-chair-label { background: rgba(244,215,88,0.3); color: #7a6b10; }
+.s2-chair:nth-child(3) .s2-chair-label { background: rgba(232,74,95,0.1); color: var(--red); }
+.s2-card {
+  width: 260px;
+  min-height: 200px;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(26,26,46,0.08);
+  transform: rotateY(90deg);
+  transition: transform 0.5s cubic-bezier(0.25,0.8,0.25,1);
+  transform-origin: center;
+}
+.s2-card.flipped { transform: rotateY(0deg); }
+.s2-card h4 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.s2-card ul {
+  list-style: none;
+  padding: 0;
+}
+.s2-card li {
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.6;
+  color: var(--ink-light);
+}
+.s2-card li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--ink-faint);
+}
+/* 1-2: 全黄底大字 */
+.s2-quote-big {
+  margin-top: 48px;
+  background: var(--yellow);
+  padding: 50px 40px;
+  text-align: center;
+  border-radius: 0;
+}
+.s2-quote-big p {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3.6rem;
+  font-weight: 900;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 rgba(255,255,255,0.3);
+  -webkit-text-stroke: 1px var(--ink);
+}
+.s2-quote-big .quote-source {
+  display: none;
+}
+
+/* ===== PART 8 - WHAT YOU GET ===== */
+/* 横向滚动卡片 */
+.benefits-layout {
+  overflow-x: auto;
+  padding: 20px 0;
+  margin-bottom: var(--block-gap);
+  -webkit-overflow-scrolling: touch;
+}
+
+.benefits-layout::-webkit-scrollbar {
+  height: 6px;
+}
+
+.benefits-layout::-webkit-scrollbar-track {
+  background: var(--bg-warm);
+  border-radius: 3px;
+}
+
+.benefits-layout::-webkit-scrollbar-thumb {
+  background: var(--blue);
+  border-radius: 3px;
+}
+
+.benefits-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+}
+
+.benefit-item {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-warm);
+  border-radius: 12px;
+  padding: 24px 20px;
+  border: 1px solid rgba(59,61,86,0.08);
+}
+
+.benefit-item .benefit-icon {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.benefit-item p {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+.benefit-item strong {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* 2-9: 背景大字水印“复利”+前景正文 */
+.benefit-highlight {
+  position: relative;
+  padding: 60px 40px;
+  overflow: hidden;
+  margin-top: var(--block-gap);
+}
+.benefit-highlight::before {
+  content: '复利';
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 10rem;
+  font-weight: 900;
+  color: var(--ink);
+  opacity: 0.04;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.benefit-highlight p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  line-height: 2.4;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== CLOSING ===== */
+.closing-section {
+  background: var(--cream-dark) !important;
+}
+
+/* 3-10: 极简列表·交替圆点 */
+.closing-grid {
+  max-width: 700px;
+}
+
+.closing-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.closing-item:last-child {
+  border-bottom: none;
+}
+
+.closing-item::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.closing-item:nth-child(1)::before { background: var(--blue); }
+.closing-item:nth-child(2)::before { background: var(--yellow); }
+.closing-item:nth-child(3)::before { background: var(--red); }
+.closing-item:nth-child(4)::before { background: var(--blue); }
+.closing-item:nth-child(5)::before { background: var(--yellow); }
+.closing-item:nth-child(6)::before { background: var(--red); }
+
+.closing-item h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  display: inline;
+}
+
+.closing-item p {
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: inline;
+}
+
+.closing-final {
+  margin-top: var(--block-gap);
+  text-align: left;
+  max-width: 600px;
+}
+
+.closing-final p {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  color: var(--blue);
+  line-height: 1.5;
+}
+
+/* ===== STRIPE DIVIDER ===== */
+.stripe-divider {
+  height: 24px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(232, 74, 95, 0.06) 3px,
+    rgba(232, 74, 95, 0.06) 4px
+  );
+}
+
+/* ===== ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d5 { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .s5-quote { opacity: 1; transform: none; transition: none; }
+  .s5-curve { stroke-dashoffset: 0; transition: none; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+  .hero-visual {
+    order: -1;
+    align-items: flex-start;
+  }
+  .hero-avatar {
+    width: 160px;
+    height: 160px;
+  }
+  .hero-identity {
+    flex-wrap: wrap;
+  }
+  .opening-grid {
+    grid-template-columns: 1fr;
+  }
+  .opening-sidebar {
+    position: static;
+  }
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+  .topic-criteria {
+    position: static;
+  }
+  .timeline-axis {
+    left: 24px;
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+    padding-left: 50px;
+    gap: 0;
+  }
+  .timeline-item::before {
+    left: 24px;
+  }
+  .timeline-item .tl-spacer {
+    display: none;
+  }
+  .timeline-item:nth-child(odd) .tl-content,
+  .timeline-item:nth-child(even) .tl-content {
+    grid-column: 1;
+  }
+  .system-cards {
+    grid-template-columns: 1fr;
+  }
+  .mindset-grid {
+    grid-template-columns: 1fr;
+  }
+  .mindset-sticky {
+    position: static;
+  }
+  .viral-layout {
+    grid-template-columns: 1fr;
+  }
+  .chairs-grid {
+    grid-template-columns: 1fr;
+  }
+  .six-q-grid {
+    grid-template-columns: 1fr;
+  }
+  .s2-room {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  .s2-room::before { display: none; }
+  .s5-content [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+  .s5-career-item { padding-left: 100px; }
+  .s5-career-year { font-size: 2.8rem; }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+  .section-title {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+
+  .core-message-inner {
+    padding: 24px 20px 24px 60px;
+  }
+  .core-message-inner::before {
+    font-size: 3.5rem;
+    left: 12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-text reveal">
+    <span class="hero-tag">A talk by ESTHER不二</span>
+    <h1 class="hero-title">做自媒体,<br>先<span class="highlight-yellow">找到自己</span></h1>
+    <p class="hero-subtitle">罕见的内容创作者aka前MCN运营aka现AI品牌方</p>
+    <div class="hero-identity">
+      <span class="tag-blue">小红书 AI 创作者 · 2.6万粉</span>
+      <span class="tag-yellow">ColaOS 团队运营</span>
+      <span class="tag-red">三重视角实践者</span>
+    </div>
+  </div>
+  <div class="hero-visual reveal reveal-d2">
+    <div class="hero-flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="hero-flip-front">
+        <img src="./avatar.jpg" alt="ESTHER不二">
+      </div>
+      <div class="hero-flip-back">
+        <img src="./qr-code.jpg" alt="扫码关注">
+      </div>
+    </div>
+    <div class="hero-name">ESTHER不二</div>
+    <div class="hero-flip-hint">点击头像→关注我</div>
+  </div>
+</header>
+
+<!-- ===== CORE MESSAGE: Energy Management ===== -->
+<div class="core-message reveal">
+  <div class="core-message-inner">
+    <span class="core-message-badge"></span>
+    <div class="msg-title">打工人如何保证精力坚持更新？</div>
+    <p class="msg-body">这不是一个时间管理问题，是一个<strong>能量管理</strong>问题。当做内容在补充你的能量而不是消耗——坚持就不再是问题。今天的分享会围绕这个核心展开。</p>
+  </div>
+</div>
+
+<!-- ===== 开场:为什么做自媒体 ===== -->
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">00</span>
+      <h2 class="section-title">媒体是这个时代最强的杠杆</h2>
+    </div>
+    <div class="opening-grid">
+      <div class="opening-sidebar reveal">
+        <div class="big-label">Leverage</div>
+        <div class="sidebar-note">sleep while it compounds ✦</div>
+      </div>
+      <div class="opening-content reveal reveal-d1">
+        <h3>杠杆有三种:劳动力、资本、代码与媒体</h3>
+        <p>前两种需要许可——雇人要管理能力,用钱要先有钱。但<strong>代码和媒体是零边际成本、不需要任何人许可的杠杆</strong>。</p>
+        <ul class="leverage-list">
+          <li>你写一条内容,睡觉的时候它还在被人看到——这就是资产</li>
+          <li>自媒体不是在"发帖",是在<strong>建造一个会复利的数字资产</strong></li>
+          <li>生活中所有的回报——财富、人际关系、知识——都来自复利</li>
+          <li>每做一条好内容,都在给你的账号加一层复利</li>
+        </ul>
+        <div class="quote-editorial">
+          <h3 class="quote-title">Key Insight</h3>
+          <p class="quote-desc"><strong>关键不是某一条爆不爆,是你有没有在持续积累。</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ===== 我是谁（方案5：滚动视差） ===== -->
+<section class="s5-wrapper bg-warm">
+  <div class="container">
+    <div class="s5-sticky-title">
+      <h2>ESTHER不二</h2>
+    </div>
+    <div class="s5-content">
+      <div class="s5-quote" id="s5-quote">
+        今天的视角比较特殊——我同时坐过<strong>创作者</strong>、<strong>MCN运营</strong>、<strong>品牌方</strong>三把椅子，所以今天讲的不是理论，是我在桌子两边都验证过的东西。
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div class="s5-career">
+          <div class="s5-career-item">
+            <span class="s5-career-year">2023</span>
+            <div class="s5-career-text"><strong>Fabrie</strong> 达人运营</div>
+          </div>
+          <div class="s5-career-item">
+            <span class="s5-career-year">2025</span>
+            <div class="s5-career-text"><strong>虚实传媒</strong> 运营主管</div>
+          </div>
+          <div class="s5-career-item">
+            <span class="s5-career-year">2026</span>
+            <div class="s5-career-text"><strong>ListenHub & ColaOS</strong> 运营</div>
+          </div>
+        </div>
+
+        <div style="max-width: 100%; position: relative; height: 200px;">
+          <p style="font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 8px;">小红书单平台 ↗</p>
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none" style="width: 100%; height: 120px;" id="s5-svg">
+            <path class="s5-curve" id="s5-path" d="M 40 115 C 120 110, 180 60, 360 25" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div style="position: absolute; left: 32px; bottom: 20px; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--yellow);"></div>
+            <div style="text-align: center; margin-top: 6px;">
+              <div style="font-family: 'Huiwen Mincho', 'Noto Serif SC', serif; font-weight: 900; font-size: 0.95rem;">1.2万</div>
+              <div style="font-size: 0.75rem; color: var(--ink-faint); margin-top: 2px;">2025.12 · 建筑设计</div>
+            </div>
+          </div>
+          <div style="position: absolute; right: 32px; top: 0; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--blue);"></div>
+            <div style="text-align: center; margin-top: 6px;">
+              <div style="font-family: 'Huiwen Mincho', 'Noto Serif SC', serif; font-weight: 900; font-size: 0.95rem; color: var(--blue);">2.6万</div>
+              <div style="font-size: 0.75rem; color: var(--ink-faint); margin-top: 2px;">2026 · AI赛道</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== 第一部分：找到自己 ===== -->
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">01</span>
+      <h2 class="section-title">找到自己</h2>
+    </div>
+
+    <div class="find-yourself-hero reveal">
+      <p class="big-statement">追求真正的兴趣——<span class="accent">你觉得在玩耍，别人觉得很吃力</span></p>
+    </div>
+
+    <div class="reveal reveal-d1" style="margin-bottom: var(--block-gap);">
+      <p style="font-size: 0.95rem; color: var(--ink-light); margin-bottom: 24px;">四圈模型：你站在哪个交叉点</p>
+      <div class="four-circles">
+        <div class="circle-item"><div class="circle-dot" style="background: var(--red);"></div><span class="circle-label">你热爱的</span></div>
+        <div class="circle-item"><div class="circle-dot" style="background: var(--yellow);"></div><span class="circle-label">你擅长的</span></div>
+        <div class="circle-item"><div class="circle-dot" style="background: var(--blue);"></div><span class="circle-label">世界需要的</span></div>
+        <div class="circle-item"><div class="circle-dot" style="background: #5cb85c;"></div><span class="circle-label">能获得报酬的</span></div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-d2" style="margin-bottom: var(--block-gap);">
+      <p style="font-size: 0.95rem; color: var(--ink-light); margin-bottom: 20px;">六个问题帮你起步</p>
+      <ul class="six-q-grid">
+        <li><span class="q-num">01</span>不需要外力驱动就会钻研的事</li>
+        <li><span class="q-num">02</span>你目前在做的事——日常本身就是内容</li>
+        <li><span class="q-num">03</span>你的技能和能力</li>
+        <li><span class="q-num">04</span>朋友觉得你擅长的（盲区优势）</li>
+        <li><span class="q-num">05</span>别人费力、你觉得轻松的事</li>
+        <li><span class="q-num">06</span>让你想当键盘侠的瞬间</li>
+      </ul>
+    </div>
+
+    <div class="reveal reveal-d3">
+      <p style="font-size: 0.95rem; color: var(--ink-light); margin-bottom: 8px;">找一个"精神领袖"——你特别想成为的那个样子</p>
+      <p style="font-family: 'Caveat', cursive; font-size: 1.3rem; color: var(--ink); margin-top: 16px;">不要空想三个月然后一条都没发，先动起来。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第二部分:选题 ===== -->
+<section class="bg-warm">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">02</span>
+      <h2 class="section-title">选题</h2>
+      <p class="section-lead">同样的创作能力,选题选对了数据可以差10倍。一个好选题自带流量;一个差选题再好的内容也救不了。</p>
+    </div>
+
+    <div class="topic-grid">
+      <div class="topic-sources">
+        <div class="source-block reveal">
+          <h4>从自己出发</h4>
+          <ul>
+            <li>你的认知体系里有哪些核心观点?</li>
+            <li>你最近在想什么、在经历什么?</li>
+            <li>你跟朋友聊天时聊得最激动的话题?</li>
+            <li>看到什么内容忍不住想评论/反驳?</li>
+          </ul>
+        </div>
+        <div class="source-block reveal reveal-d1">
+          <h4>从外部出发</h4>
+          <ul>
+            <li>目标用户在搜索什么?(看评论区、搜索下拉词)</li>
+            <li>同赛道做得好的人在发什么?(看趋势不是抄)</li>
+            <li>热点事件跟你的领域有没有交叉?</li>
+          </ul>
+        </div>
+        <div class="source-block reveal reveal-d2">
+          <h4>从数据出发</h4>
+          <ul>
+            <li>过去哪些内容数据最好?共性是什么?</li>
+            <li>哪些做得费力但数据差?→ 可能要放弃</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-criteria reveal reveal-d1">
+        <h3>筛选标准</h3>
+        <div class="criteria-item">
+          <span class="criteria-num">1</span>
+          <p><strong>池子够不够大</strong> — 多少人关心这个话题?</p>
+        </div>
+        <div class="criteria-item">
+          <span class="criteria-num">2</span>
+          <p><strong>切入点够不够独特</strong> — 你跟别人角度有什么不同?</p>
+        </div>
+        <div class="criteria-item">
+          <span class="criteria-num">3</span>
+          <p><strong>你有没有真实体感</strong> — 真的经历过/思考过,还是硬凑的?</p>
+        </div>
+        <div class="criteria-item">
+          <span class="criteria-num">4</span>
+          <p><strong>发之前有没有"这个挺不错"的感觉</strong> — 相信直觉</p>
+        </div>
+
+        <div class="topic-highlight-block">
+          <span class="quote-title">选题库维护</span>
+          <ul>
+            <li>平时随手扔进素材库,不是用的时候才想</li>
+            <li>定期翻素材库挑有感觉的,跟当下状态结合</li>
+            <li>同一条观点可以从不同角度讲很多次</li>
+            <li>选题库是活的,不是静态清单</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ===== 第三部分:一边工作一边做自媒体 ===== -->
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">03</span>
+      <h2 class="section-title">一边工作一边做自媒体</h2>
+      <p class="section-lead">如果你把做内容当成工作之外的另一个KPI,你一定坚持不下去。它应该是你生活的一部分,不是额外的负担。</p>
+    </div>
+
+    <div class="timeline-section">
+      <div class="timeline-axis"></div>
+
+      <div class="timeline-item reveal">
+        <div class="tl-content">
+          <h3>素材来自生活全维度</h3>
+          <p>工作只是其中很重要的一环——</p>
+          <ul>
+            <li>工作中遇到的问题、学到的东西、踩过的坑</li>
+            <li>读的书、看的电影、跟朋友的一次聊天、散步时的一个念头</li>
+            <li>当你打开"观察模式",生活本身就是取之不尽的素材库</li>
+            <li>工作提供专业深度,生活提供共鸣广度,两个加在一起才是完整的你</li>
+          </ul>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <h3>系统帮你省时间</h3>
+          <p>不是硬挤时间,是用工作流和工具让效率自然提升——</p>
+          <ul>
+            <li><strong>灵感收集是随手的事</strong> — 30秒扔进素材库</li>
+            <li><strong>复盘有模板</strong> — 表格一填、AI一跑,规律自动浮现</li>
+            <li><strong>一鱼多吃降低边际成本</strong> — 一条观点拆成多平台</li>
+            <li><strong>AI辅助但不替代</strong> — AI帮整理,最终判断是你的</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="tl-content">
+          <h3>正向反馈是续命的关键</h3>
+          <p><strong>做内容应该补充能量,而不是消耗能量。</strong></p>
+          <ul>
+            <li>有人在评论区说"谢谢你,我正好需要这个"</li>
+            <li>你写完一篇觉得"我把这件事想清楚了"</li>
+            <li>因为内容认识了有意思的人</li>
+          </ul>
+          <p>当正向循环转起来:你表达 → 有人共鸣 → 你更想表达 → 互相成就。到了这个阶段,坚持根本不是问题。</p>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <h3>心态:不要把它当任务</h3>
+          <ul>
+            <li>不是工作之外的另一个KPI</li>
+            <li>不要设"必须日更"的硬指标——除非这个节奏让你舒服</li>
+            <li>它是你跟世界对话的方式</li>
+            <li>有时候一周灵感爆发发五条,有时候两周都没什么想说的——都正常</li>
+          </ul>
+          <p><strong>重要的是你在持续积累,不是在持续消耗。</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第四部分:我的系统 ===== -->
+<section class="bg-warm">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">04</span>
+      <h2 class="section-title">我的系统</h2>
+    </div>
+
+    <div class="system-flow reveal">
+      <span>灵感收集</span><span class="flow-arrow">→</span>
+      <span>复盘分析</span><span class="flow-arrow">→</span>
+      <span>选题</span><span class="flow-arrow">→</span>
+      <span>创作</span><span class="flow-arrow">→</span>
+      <span>分发</span><span class="flow-arrow">→</span>
+      <span>数据追踪</span><span class="flow-arrow">→</span>
+      <span>复盘</span><span class="flow-arrow">→</span>
+      <span>回到灵感池</span>
+    </div>
+
+    <div class="system-cards">
+      <div class="sys-card reveal">
+        <div class="card-icon">⏱️</div>
+        <h4>能量日志:复盘的核心</h4>
+        <ul>
+          <li>花了多少时间</li>
+          <li>创作时的心情(愉悦还是煎熬)</li>
+          <li>是否获得正反馈(不只是数据)</li>
+          <li>这次创作的感悟</li>
+        </ul>
+        <p><strong>精力上升+心流 = 你应该持续做的方向</strong></p>
+      </div>
+
+      <div class="sys-card reveal reveal-d1">
+        <div class="card-icon">🔄</div>
+        <h4>内容工作流各环节</h4>
+        <ul>
+          <li>灵感收集 — 日常随手记到素材库</li>
+          <li>复盘分析 — 飞书表 + AI分析结构</li>
+          <li>选题 — 从认知体系找角度</li>
+          <li>创作 — 先讨论观点再出稿</li>
+          <li>分发 — 初期统一一种载体,验证后再扩展</li>
+        </ul>
+      </div>
+
+      <div class="sys-card reveal reveal-d2">
+        <div class="card-icon">💪</div>
+        <h4>创作是体力活</h4>
+        <ul>
+          <li>天天写来保持手感</li>
+          <li>先完成再完美——完美主义是拖延的借口</li>
+          <li>没有废稿,哪怕不成熟也是练习</li>
+          <li>真诚——观众对架子非常敏感</li>
+          <li>从生活汲取养分</li>
+        </ul>
+      </div>
+
+      <div class="sys-card reveal reveal-d3">
+        <div class="card-icon">🔨</div>
+        <h4>工匠思维:系统的底层哲学</h4>
+        <ul>
+          <li>不是"数据能给我什么快乐",而是"我能提供什么稀缺价值"</li>
+          <li>每一轮复盘都是刻意练习</li>
+          <li>热爱不是前提,是把事情做好之后的副产品</li>
+          <li>积累足够的内容资本,自主权自然会来</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第五部分:心态（手风琴展开） ===== -->
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">05</span>
+      <h2 class="section-title">心态</h2>
+    </div>
+
+    <div class="mindset-grid">
+      <div class="mindset-sticky reveal">
+        <div class="big-text">Process<br>over<br>Result</div>
+        <div class="caveat-note">focus on growth, not metrics ✦</div>
+      </div>
+
+      <div class="mindset-content mindset-accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            核心原则一：过程导向
+          </div>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            数据焦虑的本质是结果导向——你在用一个你控制不了的东西（算法推荐）来评判自己。<br><br>
+            把注意力拉回过程：<strong>"我这次有没有比上次进步？创作的时候有没有在心流中？"</strong>焦虑就消失了。<br><br>
+            具体操作：做 → 观察 → 纠正 → 继续。
+          </div></div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            核心原则二：让它补充你的能量
+          </div>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            如果做内容让你越来越累，方向或表达方式可能跟你不匹配。<br><br>
+            当它变成<strong>"休息的时候特别想分享"</strong>的时候，坚持就不是问题了。
+          </div></div>
+        </div>
+
+        <div class="accordion-item danger">
+          <div class="accordion-header">
+            <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            注意项
+          </div>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            <strong>日更100条</strong> — 在向互联网传输垃圾<br><br>
+            <strong>纯AI生成不review就发</strong> — 没有经过你的思考和判断，不能构成任何效用<br><br>
+            <strong>什么商单都接</strong> — 不要为了短期收入毁掉长期信任
+          </div></div>
+        </div>
+
+        <div class="accordion-item positive">
+          <div class="accordion-header">
+            <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            应该做的事
+          </div>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            <strong>珍惜信任</strong> — 互联网上这份信任是你最珍贵的数字资产<br><br>
+            <strong>对自己负责</strong> — 不是"允许垃圾产出"，但一定要坚持执行<br><br>
+            <strong>断更不可怕</strong> — 那段经历本身就是素材
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ===== 第六部分:关于爆款 ===== -->
+<section class="bg-warm">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">06</span>
+      <h2 class="section-title">关于爆款</h2>
+    </div>
+
+    <div class="viral-layout">
+      <div class="viral-main reveal">
+        <h3>不要追求爆款</h3>
+        <p>追求爆款本质上是"我要数据给我快乐"——这是结果导向。</p>
+        <p>反过来想——<strong>"我怎么把内容做得更有价值"</strong>,爆款只是副产品。</p>
+        <h3 style="margin-top: 32px;">一个有用的思路</h3>
+        <p><strong>在一个巨大的池子里,找一个非常有趣的切入点。</strong></p>
+        <p>大池子保证天花板高,有趣的切入点保证差异化。</p>
+        <p>帮到人(干货价值)+ 说出人心里的话(情绪共鸣)——踩中一条就能爆。</p>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第七部分:三重视角（椅子翻页） ===== -->
+<section class="s2-section">
+  <div class="container">
+    <div class="section-header-block reveal" style="margin-bottom: 0;">
+      <span class="section-number">07</span>
+      <h2 class="section-title">从另一边看你</h2>
+    </div>
+
+    <div class="s2-room">
+      <div class="s2-chair" data-chair="0">
+        <div class="s2-chair-icon">🪑</div>
+        <div class="s2-chair-label">品牌方</div>
+        <div class="s2-card">
+          <h4>品牌方视角</h4>
+          <ul>
+            <li>如果调性匹配，可以考虑深度合作</li>
+            <li>雷区：假数据、没试过产品就写、brief复读机</li>
+          </ul>
+        </div>
+      </div>
+      <div class="s2-chair" data-chair="1">
+        <div class="s2-chair-icon">🪑</div>
+        <div class="s2-chair-label">MCN</div>
+        <div class="s2-card">
+          <h4>MCN视角</h4>
+          <ul>
+            <li>数据稳定性非常重要，要求会比你想象的更高</li>
+            <li>配合度和交付速度也是关键因素</li>
+          </ul>
+        </div>
+      </div>
+      <div class="s2-chair" data-chair="2">
+        <div class="s2-chair-icon">🪑</div>
+        <div class="s2-chair-label">创作者</div>
+        <div class="s2-card">
+          <h4>创作者该怎么做</h4>
+          <ul>
+            <li>一定要提前试用产品，给出 insight 是你的加分项</li>
+            <li>找到你真正喜欢的品牌，建立深度的联系与合作</li>
+            <li>认真对待你的所有产出</li>
+            <li>主动去线下和其他人一起交流</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="s2-quote-big">
+      <p>不要当假人。</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== 第八部分:自媒体能带给你什么 ===== -->
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">08</span>
+      <h2 class="section-title">自媒体能带给你什么</h2>
+    </div>
+
+    <div class="benefits-layout">
+      <div class="benefits-track">
+      <div class="benefit-item">
+        <div class="benefit-icon">💰</div>
+        <p><strong>商业回报</strong>商单/广告收入、线索、合作机会</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🔗</div>
+        <p><strong>软链接</strong>被看见、认识人、机会主动找到你</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🏷️</div>
+        <p><strong>个人品牌积累</strong>持续构建你的数字身份</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">⚡</div>
+        <p><strong>正向反馈</strong>跟自己互相成就的正向循环</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">📈</div>
+        <p><strong>复利效应</strong>零成本使用媒体杠杆,每条好内容都在加复利</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🧭</div>
+        <p><strong>方向感</strong>当它在补充你的能量而不是消耗,方向就对了</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="benefit-highlight reveal">
+      <p>自媒体 = 零成本使用媒体杠杆。每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 收尾 ===== -->
+<section class="closing-section">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">✦</span>
+      <h2 class="section-title">带走这六句话</h2>
+    </div>
+
+    <div class="closing-layout">
+      <div class="closing-grid">
+        <div class="closing-item reveal">
+          <h4>自媒体是你的杠杆</h4>
+          <p>零成本、有复利、不需要任何人许可</p>
+        </div>
+        <div class="closing-item reveal reveal-d1">
+          <h4>先找到自己</h4>
+          <p>四圈模型+六个问题+原型实验,动态探索</p>
+        </div>
+        <div class="closing-item reveal reveal-d2">
+          <h4>一边工作一边做</h4>
+          <p>素材来自生活全维度,系统帮你省时间</p>
+        </div>
+        <div class="closing-item reveal reveal-d1">
+          <h4>搭系统</h4>
+          <p>能量日志做主体,工匠思维积累资本</p>
+        </div>
+        <div class="closing-item reveal reveal-d2">
+          <h4>过程导向</h4>
+          <p>关注进步而不是数据</p>
+        </div>
+        <div class="closing-item reveal reveal-d3">
+          <h4>不要当假人</h4>
+          <p>珍惜信任、成为自己</p>
+        </div>
+      </div>
+      <img src="./qr-code.jpg" alt="扫码关注" class="closing-qr">
+    </div>
+  </div>
+</section>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// === GSAP 动效层 ===
+
+// Hero 入场：标题逐词淡入 + 标签依次弹入
+gsap.from('.hero-tag', { opacity: 0, y: -20, duration: 0.6, delay: 0.2 });
+gsap.from('.hero-title', { opacity: 0, y: 40, duration: 0.8, delay: 0.4, ease: 'power3.out' });
+gsap.from('.hero-subtitle', { opacity: 0, y: 30, duration: 0.7, delay: 0.7, ease: 'power2.out' });
+gsap.from('.hero-identity span', { opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.1, delay: 1, ease: 'back.out(1.7)' });
+
+// 所有 section 标题滚动进场
+gsap.utils.toArray('section').forEach(section => {
+  const heading = section.querySelector('h2, .section-tag');
+  if (heading) {
+    gsap.from(heading, {
+      opacity: 0, y: 50, duration: 0.8, ease: 'power2.out',
+      scrollTrigger: { trigger: heading, start: 'top 85%', toggleActions: 'play none none none' }
+    });
+  }
+});
+
+// 卡片/列表项 stagger 进场
+gsap.utils.toArray('.closing-item, .s2-chair, .accordion-item').forEach((el, i) => {
+  gsap.from(el, {
+    opacity: 0, y: 40, duration: 0.6, delay: i * 0.08, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+  });
+});
+
+// 视差效果：hero右侧图片
+const heroVisual = document.querySelector('.hero-visual, .hero-portrait');
+if (heroVisual) {
+  gsap.to(heroVisual, {
+    y: -60,
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+  });
+}
+
+// QR码弹入
+const qr = document.querySelector('.closing-qr');
+if (qr) {
+  gsap.from(qr, {
+    opacity: 0, scale: 0.7, rotation: -5, duration: 0.8, ease: 'back.out(1.4)',
+    scrollTrigger: { trigger: qr, start: 'top 90%', toggleActions: 'play none none none' }
+  });
+}
+
+</script>
+
+<script>
+// Scroll reveal with IntersectionObserver
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// === 我是谁：Quote fade in ===
+(function() {
+  const quote = document.getElementById('s5-quote');
+  if (!quote) return;
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) quote.classList.add('visible');
+  }, { threshold: 0.3 });
+  obs.observe(quote);
+})();
+
+// === 我是谁：SVG path animation ===
+(function() {
+  const path = document.getElementById('s5-path');
+  const svg = document.getElementById('s5-svg');
+  if (!path || !svg) return;
+  const length = path.getTotalLength();
+  path.style.strokeDasharray = length;
+  path.style.strokeDashoffset = length;
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      path.classList.add('animated');
+      path.style.strokeDashoffset = '0';
+    }
+  }, { threshold: 0.4 });
+  obs.observe(svg);
+})();
+
+// === 椅子翻页 ===
+document.querySelectorAll('.s2-chair').forEach(chair => {
+  chair.addEventListener('click', () => {
+    const card = chair.querySelector('.s2-card');
+    const isFlipped = card.classList.contains('flipped');
+    document.querySelectorAll('.s2-card').forEach(c => c.classList.remove('flipped'));
+    if (!isFlipped) card.classList.add('flipped');
+  });
+});
+
+// === 手风琴展开 ===
+document.querySelectorAll('.mindset-accordion .accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const item = header.parentElement;
+    const isOpen = item.classList.contains('open');
+    item.parentElement.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>

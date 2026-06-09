@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing Module - 5 Variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fira+Code:wght@400;500&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #2B7FD8;
+  --yellow: #F4D758;
+  --red: #E84A5F;
+  --cream: #fefcf6;
+  --cream-dark: #faf6eb;
+  --ink: #1A1A2E;
+  --ink-light: #4A4A5A;
+  --ink-faint: #8A8A9A;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f0eee8;
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--ink);
+  padding: 60px 24px;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.variant-section {
+  margin-bottom: 120px;
+}
+
+.variant-section:last-child {
+  margin-bottom: 0;
+}
+
+.variant-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== VARIANT 1: 大字居中极简 ===== */
+.v1 {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 120px 60px 80px;
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.v1-url {
+  font-family: 'Fraunces', serif;
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+
+.v1-code {
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+}
+
+.v1-qr {
+  position: absolute;
+  bottom: 32px;
+  right: 40px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.7;
+  border-radius: 8px;
+}
+
+/* ===== VARIANT 2: 卡片式邀请函 ===== */
+.v2 {
+  background: var(--cream-dark);
+  border-radius: 20px;
+  padding: 80px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v2-card {
+  background: #fff;
+  border: 1.5px solid rgba(43, 127, 216, 0.3);
+  border-radius: 16px;
+  padding: 48px 56px 40px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+.v2-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.v2-url {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.v2-code-label {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.v2-code {
+  font-family: 'Fira Code', monospace;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--cream);
+  padding: 8px 16px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.v2-divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(43, 127, 216, 0.3);
+  margin: 0 auto 24px;
+}
+
+.v2-qr {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+}
+
+/* ===== VARIANT 3: 左右分栏 ===== */
+.v3 {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.v3-left {}
+
+.v3-heading {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.v3-url {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.v3-code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v3-code-label {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.v3-code {
+  font-family: 'Fira Code', monospace;
+  font-size: 15px;
+  color: var(--ink-light);
+  background: var(--cream-dark);
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.v3-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v3-qr {
+  width: 180px;
+  height: 180px;
+  border-radius: 16px;
+}
+
+/* ===== VARIANT 4: 终端命令风 ===== */
+.v4 {
+  background: var(--cream-dark);
+  border-radius: 20px;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.v4-terminal {
+  background: #1e1e2e;
+  border-radius: 14px;
+  padding: 0;
+  max-width: 560px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.v4-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.v4-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.v4-dot--red { background: var(--red); }
+.v4-dot--yellow { background: var(--yellow); }
+.v4-dot--green { background: #4ADE80; }
+
+.v4-body {
+  padding: 24px 28px 32px;
+}
+
+.v4-line {
+  font-family: 'Fira Code', monospace;
+  font-size: 15px;
+  color: #cdd6f4;
+  line-height: 2;
+}
+
+.v4-line .prompt {
+  color: #89b4fa;
+}
+
+.v4-line .cmd {
+  color: #a6e3a1;
+}
+
+.v4-line .value {
+  color: var(--yellow);
+}
+
+.v4-qr-area {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.v4-qr {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+}
+
+.v4-hint {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+/* ===== VARIANT 5: 手写便签风 ===== */
+.v5 {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 80px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.v5-note {
+  background: #fff;
+  padding: 36px 40px 32px;
+  border-radius: 4px;
+  box-shadow: 2px 3px 12px rgba(0, 0, 0, 0.06);
+  transform: rotate(-1.5deg);
+  max-width: 320px;
+}
+
+.v5-handwriting {
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.v5-arrow {
+  color: var(--blue);
+}
+
+.v5-code {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: var(--ink-light);
+  background: var(--cream);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.v5-qr {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Variant 1 -->
+  <div class="variant-section">
+    <div class="variant-label">// variant-1: 大字居中极简</div>
+    <div class="v1">
+      <div class="v1-url">colaos.ai</div>
+      <div class="v1-code">ESTHER-YV3J65NR</div>
+      <img class="v1-qr" src="./qr-code.jpg" alt="QR Code">
+    </div>
+  </div>
+
+  <!-- Variant 2 -->
+  <div class="variant-section">
+    <div class="variant-label">// variant-2: 卡片式邀请函</div>
+    <div class="v2">
+      <div class="v2-card">
+        <div class="v2-title">邀请你体验</div>
+        <div class="v2-url">colaos.ai</div>
+        <div class="v2-code-label">邀请码</div>
+        <div class="v2-code">ESTHER-YV3J65NR</div>
+        <div class="v2-divider"></div>
+        <img class="v2-qr" src="./qr-code.jpg" alt="QR Code">
+      </div>
+    </div>
+  </div>
+
+  <!-- Variant 3 -->
+  <div class="variant-section">
+    <div class="variant-label">// variant-3: 左右分栏</div>
+    <div class="v3">
+      <div class="v3-left">
+        <div class="v3-heading">体验 Cola</div>
+        <div class="v3-url">colaos.ai</div>
+        <div class="v3-code-row">
+          <span class="v3-code-label">code</span>
+          <span class="v3-code">ESTHER-YV3J65NR</span>
+        </div>
+      </div>
+      <div class="v3-right">
+        <img class="v3-qr" src="./qr-code.jpg" alt="QR Code">
+      </div>
+    </div>
+  </div>
+
+  <!-- Variant 4 -->
+  <div class="variant-section">
+    <div class="variant-label">// variant-4: 终端命令风</div>
+    <div class="v4">
+      <div class="v4-terminal">
+        <div class="v4-titlebar">
+          <span class="v4-dot v4-dot--red"></span>
+          <span class="v4-dot v4-dot--yellow"></span>
+          <span class="v4-dot v4-dot--green"></span>
+        </div>
+        <div class="v4-body">
+          <div class="v4-line"><span class="prompt">$</span> <span class="cmd">open</span> colaos.ai</div>
+          <div class="v4-line"><span class="prompt">$</span> code: <span class="value">ESTHER-YV3J65NR</span></div>
+        </div>
+      </div>
+      <div class="v4-qr-area">
+        <img class="v4-qr" src="./qr-code.jpg" alt="QR Code">
+        <span class="v4-hint">扫码直达</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variant 5 -->
+  <div class="variant-section">
+    <div class="variant-label">// variant-5: 手写便签风</div>
+    <div class="v5">
+      <div class="v5-note">
+        <div class="v5-handwriting">Try it <span class="v5-arrow">→</span> colaos.ai</div>
+        <div class="v5-code">ESTHER-YV3J65NR</div>
+      </div>
+      <img class="v5-qr" src="./qr-code.jpg" alt="QR Code">
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

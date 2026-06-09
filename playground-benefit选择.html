@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benefit 排版变体 Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Caveat:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('HuiwenMincho.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --blue: #2B7FD8;
+  --yellow: #F4D758;
+  --red: #E84A5F;
+  --ink: #1A1A2E;
+  --ink-light: #3d3d56;
+  --warm-white: #fefcf6;
+  --warm-cream: #faf6eb;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--warm-white);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.6;
+  padding: 60px 20px 120px;
+}
+
+h1.page-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+
+.page-subtitle {
+  text-align: center;
+  color: var(--ink-light);
+  font-size: 0.95rem;
+  margin-bottom: 80px;
+}
+
+.variant-section {
+  max-width: 800px;
+  margin: 0 auto 100px;
+}
+
+.variant-label {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--blue);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.variant-name {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(59,61,86,0.1);
+}
+
+/* ===== VARIANT 1: 极简列表·交替圆点 ===== */
+.v1-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 40px;
+  background: var(--warm-cream);
+  border-radius: 12px;
+}
+
+.v1-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.v1-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.v1-item:nth-child(3n+1) .v1-dot { background: var(--blue); }
+.v1-item:nth-child(3n+2) .v1-dot { background: var(--yellow); }
+.v1-item:nth-child(3n) .v1-dot { background: var(--red); }
+
+.v1-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 8px;
+}
+
+.v1-desc {
+  color: var(--ink-light);
+  font-size: 0.9rem;
+}
+
+/* ===== VARIANT 2: 左大编号+右文字 ===== */
+.v2-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 40px;
+}
+
+.v2-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.v2-number {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 3rem;
+  font-weight: 300;
+  color: rgba(43,127,216,0.2);
+  line-height: 1;
+  min-width: 60px;
+  text-align: right;
+}
+
+.v2-content {
+  padding-top: 6px;
+}
+
+.v2-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.v2-desc {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+}
+
+/* ===== VARIANT 3: 双列卡片·无emoji ===== */
+.v3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.v3-card {
+  background: var(--warm-cream);
+  border-radius: 10px;
+  padding: 24px 20px 24px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.v3-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.v3-card:nth-child(3n+1)::before { background: var(--blue); }
+.v3-card:nth-child(3n+2)::before { background: var(--yellow); }
+.v3-card:nth-child(3n)::before { background: var(--red); }
+
+.v3-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.v3-desc {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+
+/* ===== VARIANT 4: 黄底标签墙 ===== */
+.v4-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 32px;
+  background: var(--warm-cream);
+  border-radius: 12px;
+}
+
+.v4-badge {
+  background: var(--yellow);
+  border-radius: 24px;
+  padding: 12px 20px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v4-badge-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.v4-badge-desc {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+}
+
+/* ===== VARIANT 5: 时间轴竖排 ===== */
+.v5-timeline {
+  position: relative;
+  padding: 20px 0 20px 48px;
+}
+
+.v5-timeline::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--blue), var(--yellow), var(--red));
+  border-radius: 2px;
+}
+
+.v5-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.v5-item:last-child { margin-bottom: 0; }
+
+.v5-item::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--warm-white);
+}
+
+.v5-item:nth-child(3n+1)::before { background: var(--blue); }
+.v5-item:nth-child(3n+2)::before { background: var(--yellow); }
+.v5-item:nth-child(3n)::before { background: var(--red); }
+
+.v5-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.v5-desc {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+}
+
+/* ===== VARIANT 6: 三列icon卡片·深色版 ===== */
+.v6-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.v6-card {
+  background: var(--ink);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.v6-emoji {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.v6-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--warm-white);
+  margin-bottom: 8px;
+}
+
+.v6-desc {
+  font-size: 0.78rem;
+  color: rgba(254,252,246,0.6);
+  line-height: 1.5;
+}
+
+/* ===== VARIANT 7: 横向滚动条 ===== */
+.v7-scroll-wrapper {
+  overflow-x: auto;
+  padding: 20px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.v7-scroll-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.v7-scroll-wrapper::-webkit-scrollbar-track {
+  background: var(--warm-cream);
+  border-radius: 3px;
+}
+
+.v7-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: var(--blue);
+  border-radius: 3px;
+}
+
+.v7-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+}
+
+.v7-card {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--warm-cream);
+  border-radius: 12px;
+  padding: 24px 20px;
+  border: 1px solid rgba(59,61,86,0.08);
+}
+
+.v7-emoji {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.v7-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.v7-desc {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+
+/* ===== VARIANT 8: 左图标右文字·分隔线 ===== */
+.v8-list {
+  padding: 20px 0;
+}
+
+.v8-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(59,61,86,0.08);
+}
+
+.v8-item:last-child { border-bottom: none; }
+
+.v8-icon-box {
+  width: 44px;
+  height: 44px;
+  background: var(--warm-cream);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.v8-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.v8-desc {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  margin-top: 2px;
+}
+
+/* ===== VARIANT 9: 蜂巢六角形排列 ===== */
+.v9-honeycomb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 0;
+  gap: 8px;
+}
+
+.v9-hex-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.v9-hex-row:nth-child(2) {
+  margin-top: -20px;
+  margin-left: 70px;
+}
+
+.v9-hex {
+  width: 140px;
+  height: 150px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 12px;
+}
+
+.v9-hex::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.v9-hex:nth-child(1)::before { background: var(--blue); }
+.v9-hex:nth-child(2)::before { background: var(--yellow); }
+.v9-hex:nth-child(3)::before { background: var(--red); }
+
+.v9-hex-row:nth-child(2) .v9-hex:nth-child(1)::before { background: var(--yellow); }
+.v9-hex-row:nth-child(2) .v9-hex:nth-child(2)::before { background: var(--red); }
+.v9-hex-row:nth-child(2) .v9-hex:nth-child(3)::before { background: var(--blue); }
+
+.v9-hex-content {
+  position: relative;
+  z-index: 1;
+}
+
+.v9-hex-emoji {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.v9-hex-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--warm-white);
+}
+
+.v9-hex-row:nth-child(1) .v9-hex:nth-child(2) .v9-hex-title,
+.v9-hex-row:nth-child(2) .v9-hex:nth-child(1) .v9-hex-title {
+  color: var(--ink);
+}
+
+/* ===== VARIANT 10: 极简纯文字·高亮关键词 ===== */
+.v10-list {
+  padding: 32px 40px;
+}
+
+.v10-item {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.8;
+}
+
+.v10-item:last-child { margin-bottom: 0; }
+
+.v10-highlight {
+  background: linear-gradient(to top, rgba(244,215,88,0.4) 40%, transparent 40%);
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0 2px;
+}
+
+</style>
+</head>
+<body>
+
+<h1 class="page-title">自媒体能带给你什么</h1>
+<p class="page-subtitle">六个 Benefit · 十种排版变体</p>
+
+<!-- ===== VARIANT 1 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 01</div>
+  <h2 class="variant-name">极简列表·交替圆点</h2>
+  <div class="v1-list">
+    <div class="v1-item"><span class="v1-dot"></span><span class="v1-title">💰 商业回报</span><span class="v1-desc">商单/广告收入、线索、合作机会</span></div>
+    <div class="v1-item"><span class="v1-dot"></span><span class="v1-title">🔗 软链接</span><span class="v1-desc">被看见、认识人、机会主动找到你</span></div>
+    <div class="v1-item"><span class="v1-dot"></span><span class="v1-title">🏷️ 个人品牌积累</span><span class="v1-desc">持续构建你的数字身份</span></div>
+    <div class="v1-item"><span class="v1-dot"></span><span class="v1-title">⚡ 正向反馈</span><span class="v1-desc">跟自己互相成就的正向循环</span></div>
+    <div class="v1-item"><span class="v1-dot"></span><span class="v1-title">📈 复利效应</span><span class="v1-desc">零成本使用媒体杠杆，每条好内容都在加复利</span></div>
+    <div class="v1-item"><span class="v1-dot"></span><span class="v1-title">🧭 方向感</span><span class="v1-desc">当它在补充你的能量而不是消耗，方向就对了</span></div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 2 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 02</div>
+  <h2 class="variant-name">左大编号+右文字</h2>
+  <div class="v2-list">
+    <div class="v2-item"><span class="v2-number">01</span><div class="v2-content"><div class="v2-title">💰 商业回报</div><div class="v2-desc">商单/广告收入、线索、合作机会</div></div></div>
+    <div class="v2-item"><span class="v2-number">02</span><div class="v2-content"><div class="v2-title">🔗 软链接</div><div class="v2-desc">被看见、认识人、机会主动找到你</div></div></div>
+    <div class="v2-item"><span class="v2-number">03</span><div class="v2-content"><div class="v2-title">🏷️ 个人品牌积累</div><div class="v2-desc">持续构建你的数字身份</div></div></div>
+    <div class="v2-item"><span class="v2-number">04</span><div class="v2-content"><div class="v2-title">⚡ 正向反馈</div><div class="v2-desc">跟自己互相成就的正向循环</div></div></div>
+    <div class="v2-item"><span class="v2-number">05</span><div class="v2-content"><div class="v2-title">📈 复利效应</div><div class="v2-desc">零成本使用媒体杠杆，每条好内容都在加复利</div></div></div>
+    <div class="v2-item"><span class="v2-number">06</span><div class="v2-content"><div class="v2-title">🧭 方向感</div><div class="v2-desc">当它在补充你的能量而不是消耗，方向就对了</div></div></div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 3 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 03</div>
+  <h2 class="variant-name">双列卡片·无emoji</h2>
+  <div class="v3-grid">
+    <div class="v3-card"><div class="v3-title">商业回报</div><div class="v3-desc">商单/广告收入、线索、合作机会</div></div>
+    <div class="v3-card"><div class="v3-title">软链接</div><div class="v3-desc">被看见、认识人、机会主动找到你</div></div>
+    <div class="v3-card"><div class="v3-title">个人品牌积累</div><div class="v3-desc">持续构建你的数字身份</div></div>
+    <div class="v3-card"><div class="v3-title">正向反馈</div><div class="v3-desc">跟自己互相成就的正向循环</div></div>
+    <div class="v3-card"><div class="v3-title">复利效应</div><div class="v3-desc">零成本使用媒体杠杆，每条好内容都在加复利</div></div>
+    <div class="v3-card"><div class="v3-title">方向感</div><div class="v3-desc">当它在补充你的能量而不是消耗，方向就对了</div></div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 4 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 04</div>
+  <h2 class="variant-name">黄底标签墙</h2>
+  <div class="v4-wall">
+    <div class="v4-badge"><span class="v4-badge-title">💰 商业回报</span><span class="v4-badge-desc">商单/广告收入、线索、合作机会</span></div>
+    <div class="v4-badge"><span class="v4-badge-title">🔗 软链接</span><span class="v4-badge-desc">被看见、认识人、机会主动找到你</span></div>
+    <div class="v4-badge"><span class="v4-badge-title">🏷️ 个人品牌积累</span><span class="v4-badge-desc">持续构建你的数字身份</span></div>
+    <div class="v4-badge"><span class="v4-badge-title">⚡ 正向反馈</span><span class="v4-badge-desc">跟自己互相成就的正向循环</span></div>
+    <div class="v4-badge"><span class="v4-badge-title">📈 复利效应</span><span class="v4-badge-desc">零成本使用媒体杠杆，每条好内容都在加复利</span></div>
+    <div class="v4-badge"><span class="v4-badge-title">🧭 方向感</span><span class="v4-badge-desc">当它在补充你的能量而不是消耗，方向就对了</span></div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 5 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 05</div>
+  <h2 class="variant-name">时间轴竖排</h2>
+  <div class="v5-timeline">
+    <div class="v5-item"><div class="v5-title">💰 商业回报</div><div class="v5-desc">商单/广告收入、线索、合作机会</div></div>
+    <div class="v5-item"><div class="v5-title">🔗 软链接</div><div class="v5-desc">被看见、认识人、机会主动找到你</div></div>
+    <div class="v5-item"><div class="v5-title">🏷️ 个人品牌积累</div><div class="v5-desc">持续构建你的数字身份</div></div>
+    <div class="v5-item"><div class="v5-title">⚡ 正向反馈</div><div class="v5-desc">跟自己互相成就的正向循环</div></div>
+    <div class="v5-item"><div class="v5-title">📈 复利效应</div><div class="v5-desc">零成本使用媒体杠杆，每条好内容都在加复利</div></div>
+    <div class="v5-item"><div class="v5-title">🧭 方向感</div><div class="v5-desc">当它在补充你的能量而不是消耗，方向就对了</div></div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 6 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 06</div>
+  <h2 class="variant-name">三列icon卡片·深色版</h2>
+  <div class="v6-grid">
+    <div class="v6-card"><div class="v6-emoji">💰</div><div class="v6-title">商业回报</div><div class="v6-desc">商单/广告收入、线索、合作机会</div></div>
+    <div class="v6-card"><div class="v6-emoji">🔗</div><div class="v6-title">软链接</div><div class="v6-desc">被看见、认识人、机会主动找到你</div></div>
+    <div class="v6-card"><div class="v6-emoji">🏷️</div><div class="v6-title">个人品牌积累</div><div class="v6-desc">持续构建你的数字身份</div></div>
+    <div class="v6-card"><div class="v6-emoji">⚡</div><div class="v6-title">正向反馈</div><div class="v6-desc">跟自己互相成就的正向循环</div></div>
+    <div class="v6-card"><div class="v6-emoji">📈</div><div class="v6-title">复利效应</div><div class="v6-desc">零成本使用媒体杠杆，每条好内容都在加复利</div></div>
+    <div class="v6-card"><div class="v6-emoji">🧭</div><div class="v6-title">方向感</div><div class="v6-desc">当它在补充你的能量而不是消耗，方向就对了</div></div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 7 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 07</div>
+  <h2 class="variant-name">横向滚动条</h2>
+  <div class="v7-scroll-wrapper">
+    <div class="v7-track">
+      <div class="v7-card"><div class="v7-emoji">💰</div><div class="v7-title">商业回报</div><div class="v7-desc">商单/广告收入、线索、合作机会</div></div>
+      <div class="v7-card"><div class="v7-emoji">🔗</div><div class="v7-title">软链接</div><div class="v7-desc">被看见、认识人、机会主动找到你</div></div>
+      <div class="v7-card"><div class="v7-emoji">🏷️</div><div class="v7-title">个人品牌积累</div><div class="v7-desc">持续构建你的数字身份</div></div>
+      <div class="v7-card"><div class="v7-emoji">⚡</div><div class="v7-title">正向反馈</div><div class="v7-desc">跟自己互相成就的正向循环</div></div>
+      <div class="v7-card"><div class="v7-emoji">📈</div><div class="v7-title">复利效应</div><div class="v7-desc">零成本使用媒体杠杆，每条好内容都在加复利</div></div>
+      <div class="v7-card"><div class="v7-emoji">🧭</div><div class="v7-title">方向感</div><div class="v7-desc">当它在补充你的能量而不是消耗，方向就对了</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 8 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 08</div>
+  <h2 class="variant-name">左图标右文字·分隔线</h2>
+  <div class="v8-list">
+    <div class="v8-item"><div class="v8-icon-box">💰</div><div><div class="v8-title">商业回报</div><div class="v8-desc">商单/广告收入、线索、合作机会</div></div></div>
+    <div class="v8-item"><div class="v8-icon-box">🔗</div><div><div class="v8-title">软链接</div><div class="v8-desc">被看见、认识人、机会主动找到你</div></div></div>
+    <div class="v8-item"><div class="v8-icon-box">🏷️</div><div><div class="v8-title">个人品牌积累</div><div class="v8-desc">持续构建你的数字身份</div></div></div>
+    <div class="v8-item"><div class="v8-icon-box">⚡</div><div><div class="v8-title">正向反馈</div><div class="v8-desc">跟自己互相成就的正向循环</div></div></div>
+    <div class="v8-item"><div class="v8-icon-box">📈</div><div><div class="v8-title">复利效应</div><div class="v8-desc">零成本使用媒体杠杆，每条好内容都在加复利</div></div></div>
+    <div class="v8-item"><div class="v8-icon-box">🧭</div><div><div class="v8-title">方向感</div><div class="v8-desc">当它在补充你的能量而不是消耗，方向就对了</div></div></div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 9 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 09</div>
+  <h2 class="variant-name">蜂巢六角形排列</h2>
+  <div class="v9-honeycomb">
+    <div class="v9-hex-row">
+      <div class="v9-hex"><div class="v9-hex-content"><div class="v9-hex-emoji">💰</div><div class="v9-hex-title">商业回报</div></div></div>
+      <div class="v9-hex"><div class="v9-hex-content"><div class="v9-hex-emoji">🔗</div><div class="v9-hex-title">软链接</div></div></div>
+      <div class="v9-hex"><div class="v9-hex-content"><div class="v9-hex-emoji">🏷️</div><div class="v9-hex-title">个人品牌积累</div></div></div>
+    </div>
+    <div class="v9-hex-row">
+      <div class="v9-hex"><div class="v9-hex-content"><div class="v9-hex-emoji">⚡</div><div class="v9-hex-title">正向反馈</div></div></div>
+      <div class="v9-hex"><div class="v9-hex-content"><div class="v9-hex-emoji">📈</div><div class="v9-hex-title">复利效应</div></div></div>
+      <div class="v9-hex"><div class="v9-hex-content"><div class="v9-hex-emoji">🧭</div><div class="v9-hex-title">方向感</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VARIANT 10 ===== -->
+<section class="variant-section">
+  <div class="variant-label">Variant 10</div>
+  <h2 class="variant-name">极简纯文字·高亮关键词</h2>
+  <div class="v10-list">
+    <div class="v10-item"><span class="v10-highlight">商业回报</span> — 商单/广告收入、线索、合作机会</div>
+    <div class="v10-item"><span class="v10-highlight">软链接</span> — 被看见、认识人、机会主动找到你</div>
+    <div class="v10-item"><span class="v10-highlight">个人品牌积累</span> — 持续构建你的数字身份</div>
+    <div class="v10-item"><span class="v10-highlight">正向反馈</span> — 跟自己互相成就的正向循环</div>
+    <div class="v10-item"><span class="v10-highlight">复利效应</span> — 零成本使用媒体杠杆，每条好内容都在加复利</div>
+    <div class="v10-item"><span class="v10-highlight">方向感</span> — 当它在补充你的能量而不是消耗，方向就对了</div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从另一边看你 — 排版Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@300;400;500;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #2B7FD8;
+  --yellow: #F4D758;
+  --red: #E84A5F;
+  --bg: #fefcf6;
+  --bg-alt: #faf6eb;
+  --text: #1A1A2E;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+/* 导航 */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(254,252,246,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+  display: flex;
+  align-items: center;
+  padding: 12px 32px;
+  gap: 24px;
+}
+.nav-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(26,26,46,0.04);
+  border: 1px solid rgba(26,26,46,0.08);
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* 分割线 */
+.divider {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-alt);
+  border-top: 1px solid rgba(26,26,46,0.06);
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+}
+.divider span {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(26,26,46,0.4);
+  letter-spacing: 2px;
+}
+
+/* Section通用 */
+.section {
+  min-height: 100vh;
+  padding: 100px 48px 60px;
+  display: flex;
+  flex-direction: column;
+}
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.section-subtitle {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(26,26,46,0.4);
+  margin-bottom: 40px;
+}
+
+/* ===================== 方案1：三列对比 + 身份切换动画 ===================== */
+#s1 { background: var(--bg); }
+.s1-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.s1-tab {
+  padding: 8px 20px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: rgba(26,26,46,0.04);
+}
+.s1-tab[data-col="0"] { border-color: var(--blue); color: var(--blue); }
+.s1-tab[data-col="1"] { border-color: var(--yellow); color: #9a8a20; }
+.s1-tab[data-col="2"] { border-color: var(--red); color: var(--red); }
+.s1-tab.active { color: #fff; }
+.s1-tab.active[data-col="0"] { background: var(--blue); }
+.s1-tab.active[data-col="1"] { background: var(--yellow); color: var(--text); }
+.s1-tab.active[data-col="2"] { background: var(--red); }
+
+.s1-columns {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  align-items: stretch;
+}
+.s1-col {
+  flex: 1;
+  border-radius: 12px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid rgba(26,26,46,0.06);
+  transition: all 0.4s cubic-bezier(0.25,0.8,0.25,1);
+  position: relative;
+  overflow: hidden;
+}
+.s1-col::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.s1-col:nth-child(1)::before { background: var(--blue); }
+.s1-col:nth-child(2)::before { background: var(--yellow); }
+.s1-col:nth-child(3)::before { background: var(--red); }
+
+.s1-col.dimmed {
+  opacity: 0.4;
+  transform: scale(0.95);
+  filter: blur(1px);
+}
+.s1-col.highlighted {
+  transform: scale(1.03);
+  box-shadow: 0 12px 40px rgba(26,26,46,0.12);
+}
+.s1-col h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 16px;
+  padding-top: 8px;
+}
+.s1-col li {
+  font-size: 14px;
+  margin-bottom: 10px;
+  list-style: none;
+  padding-left: 16px;
+  position: relative;
+}
+.s1-col li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+.s1-banner {
+  margin-top: 32px;
+  padding: 28px;
+  background: var(--text);
+  color: var(--bg);
+  text-align: center;
+  border-radius: 8px;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+/* ===================== 方案2：椅子隐喻 + 翻页 ===================== */
+#s2 { background: var(--bg-alt); }
+.s2-room {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 48px;
+  flex: 1;
+  padding-bottom: 60px;
+  position: relative;
+}
+.s2-room::before {
+  content: '';
+  position: absolute;
+  bottom: 40px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: rgba(26,26,46,0.08);
+}
+.s2-chair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  perspective: 800px;
+}
+.s2-chair-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+  transition: transform 0.3s;
+}
+.s2-chair:hover .s2-chair-icon { transform: scale(1.1); }
+.s2-chair-label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+.s2-chair:nth-child(1) .s2-chair-label { background: rgba(43,127,216,0.1); color: var(--blue); }
+.s2-chair:nth-child(2) .s2-chair-label { background: rgba(244,215,88,0.3); color: #7a6b10; }
+.s2-chair:nth-child(3) .s2-chair-label { background: rgba(232,74,95,0.1); color: var(--red); }
+
+.s2-card {
+  width: 240px;
+  min-height: 200px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(26,26,46,0.08);
+  transform: rotateY(90deg);
+  transition: transform 0.5s cubic-bezier(0.25,0.8,0.25,1);
+  transform-origin: center;
+}
+.s2-card.flipped { transform: rotateY(0deg); }
+.s2-card h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.s2-card li {
+  font-size: 13px;
+  list-style: none;
+  margin-bottom: 8px;
+  padding-left: 12px;
+  position: relative;
+  line-height: 1.6;
+}
+.s2-card li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: rgba(26,26,46,0.3);
+}
+.s2-quote {
+  text-align: center;
+  margin-top: 40px;
+  font-family: 'Caveat', cursive;
+  font-size: 36px;
+  color: var(--text);
+}
+
+/* ===================== 方案3：对话气泡 ===================== */
+#s3 { background: var(--bg); padding-bottom: 100px; }
+.s3-chat {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.s3-bubble {
+  max-width: 80%;
+  padding: 16px 20px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.25,0.8,0.25,1);
+}
+.s3-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.s3-bubble.left {
+  align-self: flex-start;
+  background: var(--blue);
+  color: #fff;
+  border-bottom-left-radius: 4px;
+}
+.s3-bubble.right {
+  align-self: flex-end;
+  background: var(--yellow);
+  color: var(--text);
+  border-bottom-right-radius: 4px;
+}
+.s3-bubble.center {
+  align-self: center;
+  background: #fff;
+  border: 1px solid rgba(26,26,46,0.1);
+  border-radius: 12px;
+}
+.s3-bubble.final {
+  align-self: center;
+  background: var(--text);
+  color: var(--bg);
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 22px;
+  text-align: center;
+  padding: 24px 40px;
+  border-radius: 12px;
+  margin-top: 24px;
+}
+.s3-sender {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+/* ===================== 方案4：棋盘/网格 + hover reveal ===================== */
+#s4 { background: var(--bg-alt); }
+.s4-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(26,26,46,0.12);
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.s4-header {
+  padding: 16px;
+  text-align: center;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(26,26,46,0.12);
+}
+.s4-header:nth-child(1) { background: rgba(43,127,216,0.08); }
+.s4-header:nth-child(2) { background: rgba(244,215,88,0.15); }
+.s4-header:nth-child(3) { background: rgba(232,74,95,0.08); }
+
+.s4-cell {
+  padding: 16px;
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+  border-right: 1px solid rgba(26,26,46,0.06);
+  font-size: 13px;
+  cursor: default;
+  transition: all 0.3s;
+  position: relative;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+}
+.s4-cell:nth-child(3n) { border-right: none; }
+.s4-cell:hover {
+  background: rgba(26,26,46,0.03);
+}
+.s4-cell .s4-keyword {
+  font-weight: 700;
+  font-size: 13px;
+  transition: opacity 0.3s;
+}
+.s4-cell .s4-full {
+  position: absolute;
+  inset: 0;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.s4-cell:hover .s4-keyword { opacity: 0; }
+.s4-cell:hover .s4-full { opacity: 1; }
+
+.s4-footer {
+  grid-column: 1 / -1;
+  padding: 32px;
+  text-align: center;
+  background: var(--text);
+  color: var(--bg);
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+
+/* ===================== 方案5：时间线叙事 ===================== */
+#s5 { background: var(--bg); position: relative; }
+.s5-wrapper {
+  display: flex;
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+}
+.s5-progress {
+  position: sticky;
+  top: 120px;
+  width: 40px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  height: 300px;
+}
+.s5-progress-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(26,26,46,0.1);
+  border-style: dashed;
+  transform: translateX(-50%);
+}
+.s5-progress-dot {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(26,26,46,0.15);
+  transform: translateX(-50%);
+  transition: all 0.4s;
+}
+.s5-progress-dot.active { background: var(--text); transform: translateX(-50%) scale(1.4); }
+.s5-progress-dot:nth-child(2) { top: 0; }
+.s5-progress-dot:nth-child(3) { top: 50%; }
+.s5-progress-dot:nth-child(4) { top: 100%; }
+
+.s5-content {
+  flex: 1;
+  padding-left: 32px;
+}
+.s5-block {
+  margin-bottom: 64px;
+  opacity: 0.4;
+  transition: opacity 0.5s;
+}
+.s5-block.active { opacity: 1; }
+.s5-number {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 64px;
+  color: rgba(26,26,46,0.08);
+  line-height: 1;
+  margin-bottom: -8px;
+}
+.s5-block h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+.s5-block li {
+  font-size: 14px;
+  list-style: none;
+  margin-bottom: 10px;
+  padding-left: 16px;
+  position: relative;
+}
+.s5-block li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: rgba(26,26,46,0.3);
+}
+.s5-block-divider {
+  width: 60px;
+  height: 1px;
+  background: rgba(26,26,46,0.12);
+  margin-top: 32px;
+}
+
+.s5-sticky-quote {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--text);
+  color: var(--bg);
+  text-align: center;
+  padding: 16px;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 3px;
+  z-index: 10;
+}
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <span class="nav-title">从另一边看你</span>
+  <div class="nav-links">
+    <a href="#s1">方案1 三列切换</a>
+    <a href="#s2">方案2 椅子翻页</a>
+    <a href="#s3">方案3 对话气泡</a>
+    <a href="#s4">方案4 网格Hover</a>
+    <a href="#s5">方案5 时间线</a>
+  </div>
+</nav>
+
+<!-- ==================== 方案1 ==================== -->
+<div class="divider"><span>— 方案 1 —</span></div>
+<section class="section" id="s1">
+  <h2 class="section-title">从另一边看你</h2>
+  <p class="section-subtitle">Scheme 1 — Column Switch</p>
+
+  <div class="s1-tabs">
+    <div class="s1-tab active" data-col="0">品牌方视角</div>
+    <div class="s1-tab" data-col="1">MCN视角</div>
+    <div class="s1-tab" data-col="2">创作者该怎么做</div>
+  </div>
+
+  <div class="s1-columns">
+    <div class="s1-col highlighted">
+      <h3>品牌方视角</h3>
+      <ul>
+        <li>第一看性价比——这是最现实的</li>
+        <li>第二看调性匹配——风格和品牌气质是否合</li>
+        <li>匹配了可以签年框，从KOL变朋友</li>
+        <li>深度绑定比接一单值钱得多</li>
+        <li>雷区：假数据、没试过产品就写、brief复读机</li>
+      </ul>
+    </div>
+    <div class="s1-col dimmed">
+      <h3>MCN视角</h3>
+      <ul>
+        <li>什么人MCN愿意给资源：内容能力强 + 会建立链接</li>
+        <li>数据稳定性 > 单条爆款——需要确定性</li>
+        <li>配合度和交付速度——品牌方有deadline</li>
+      </ul>
+    </div>
+    <div class="s1-col dimmed">
+      <h3>创作者该怎么做</h3>
+      <ul>
+        <li>数据要认真做好——品牌方最终要交付</li>
+        <li>一定要提前试用产品——给insight是加分项</li>
+        <li>找到你真正喜欢的品牌去深度合作</li>
+        <li>主动跟品牌方/MCN建立关系</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="s1-banner">不要当假人。</div>
+</section>
+
+<!-- ==================== 方案2 ==================== -->
+<div class="divider"><span>— 方案 2 —</span></div>
+<section class="section" id="s2">
+  <h2 class="section-title">从另一边看你</h2>
+  <p class="section-subtitle">Scheme 2 — Chair Flip</p>
+
+  <div class="s2-room">
+    <div class="s2-chair" data-chair="0">
+      <div class="s2-chair-icon">🪑</div>
+      <div class="s2-chair-label">品牌方</div>
+      <div class="s2-card">
+        <h4>品牌方视角</h4>
+        <ul>
+          <li>第一看性价比——这是最现实的</li>
+          <li>第二看调性匹配——风格和品牌气质是否合</li>
+          <li>匹配了可以签年框，从KOL变朋友</li>
+          <li>深度绑定比接一单值钱得多</li>
+          <li>雷区：假数据、没试过产品就写、brief复读机</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s2-chair" data-chair="1">
+      <div class="s2-chair-icon">🪑</div>
+      <div class="s2-chair-label">MCN</div>
+      <div class="s2-card">
+        <h4>MCN视角</h4>
+        <ul>
+          <li>什么人MCN愿意给资源：内容能力强 + 会建立链接</li>
+          <li>数据稳定性 > 单条爆款——需要确定性</li>
+          <li>配合度和交付速度——品牌方有deadline</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s2-chair" data-chair="2">
+      <div class="s2-chair-icon">🪑</div>
+      <div class="s2-chair-label">创作者</div>
+      <div class="s2-card">
+        <h4>创作者该怎么做</h4>
+        <ul>
+          <li>数据要认真做好——品牌方最终要交付</li>
+          <li>一定要提前试用产品——给insight是加分项</li>
+          <li>找到你真正喜欢的品牌去深度合作</li>
+          <li>主动跟品牌方/MCN建立关系</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="s2-quote">不要当假人。</div>
+</section>
+
+<!-- ==================== 方案3 ==================== -->
+<div class="divider"><span>— 方案 3 —</span></div>
+<section class="section" id="s3">
+  <h2 class="section-title">从另一边看你</h2>
+  <p class="section-subtitle">Scheme 3 — Chat Bubbles</p>
+
+  <div class="s3-chat">
+    <div class="s3-bubble left"><div class="s3-sender">品牌方</div>第一看性价比——这是最现实的</div>
+    <div class="s3-bubble left"><div class="s3-sender">品牌方</div>第二看调性匹配——风格和品牌气质是否合</div>
+    <div class="s3-bubble left"><div class="s3-sender">品牌方</div>匹配了可以签年框，从KOL变朋友</div>
+    <div class="s3-bubble left"><div class="s3-sender">品牌方</div>深度绑定比接一单值钱得多</div>
+    <div class="s3-bubble left"><div class="s3-sender">品牌方</div>雷区：假数据、没试过产品就写、brief复读机</div>
+
+    <div class="s3-bubble right"><div class="s3-sender">MCN</div>什么人MCN愿意给资源：内容能力强 + 会建立链接</div>
+    <div class="s3-bubble right"><div class="s3-sender">MCN</div>数据稳定性 > 单条爆款——需要确定性</div>
+    <div class="s3-bubble right"><div class="s3-sender">MCN</div>配合度和交付速度——品牌方有deadline</div>
+
+    <div class="s3-bubble center"><div class="s3-sender">创作者（你）</div>数据要认真做好——品牌方最终要交付</div>
+    <div class="s3-bubble center"><div class="s3-sender">创作者（你）</div>一定要提前试用产品——给insight是加分项</div>
+    <div class="s3-bubble center"><div class="s3-sender">创作者（你）</div>找到你真正喜欢的品牌去深度合作</div>
+    <div class="s3-bubble center"><div class="s3-sender">创作者（你）</div>主动跟品牌方/MCN建立关系</div>
+
+    <div class="s3-bubble final">不要当假人。</div>
+  </div>
+</section>
+
+<!-- ==================== 方案4 ==================== -->
+<div class="divider"><span>— 方案 4 —</span></div>
+<section class="section" id="s4">
+  <h2 class="section-title">从另一边看你</h2>
+  <p class="section-subtitle">Scheme 4 — Grid Hover Reveal</p>
+
+  <div class="s4-grid">
+    <div class="s4-header">品牌方视角</div>
+    <div class="s4-header">MCN视角</div>
+    <div class="s4-header">创作者该怎么做</div>
+
+    <div class="s4-cell"><span class="s4-keyword">性价比</span><span class="s4-full">第一看性价比——这是最现实的</span></div>
+    <div class="s4-cell"><span class="s4-keyword">内容能力 + 链接</span><span class="s4-full">什么人MCN愿意给资源：内容能力强 + 会建立链接</span></div>
+    <div class="s4-cell"><span class="s4-keyword">认真做数据</span><span class="s4-full">数据要认真做好——品牌方最终要交付</span></div>
+
+    <div class="s4-cell"><span class="s4-keyword">调性匹配</span><span class="s4-full">第二看调性匹配——风格和品牌气质是否合</span></div>
+    <div class="s4-cell"><span class="s4-keyword">数据稳定性</span><span class="s4-full">数据稳定性 > 单条爆款——需要确定性</span></div>
+    <div class="s4-cell"><span class="s4-keyword">提前试用</span><span class="s4-full">一定要提前试用产品——给insight是加分项</span></div>
+
+    <div class="s4-cell"><span class="s4-keyword">签年框</span><span class="s4-full">匹配了可以签年框，从KOL变朋友</span></div>
+    <div class="s4-cell"><span class="s4-keyword">配合度 + 速度</span><span class="s4-full">配合度和交付速度——品牌方有deadline</span></div>
+    <div class="s4-cell"><span class="s4-keyword">深度合作</span><span class="s4-full">找到你真正喜欢的品牌去深度合作</span></div>
+
+    <div class="s4-cell"><span class="s4-keyword">深度绑定</span><span class="s4-full">深度绑定比接一单值钱得多</span></div>
+    <div class="s4-cell"><span class="s4-keyword"></span><span class="s4-full"></span></div>
+    <div class="s4-cell"><span class="s4-keyword">建立关系</span><span class="s4-full">主动跟品牌方/MCN建立关系</span></div>
+
+    <div class="s4-cell"><span class="s4-keyword">⚠️ 雷区</span><span class="s4-full">雷区：假数据、没试过产品就写、brief复读机</span></div>
+    <div class="s4-cell"><span class="s4-keyword"></span><span class="s4-full"></span></div>
+    <div class="s4-cell"><span class="s4-keyword"></span><span class="s4-full"></span></div>
+
+    <div class="s4-footer">不要当假人。</div>
+  </div>
+</section>
+
+<!-- ==================== 方案5 ==================== -->
+<div class="divider"><span>— 方案 5 —</span></div>
+<section class="section" id="s5" style="padding-bottom: 0;">
+  <h2 class="section-title">从另一边看你</h2>
+  <p class="section-subtitle">Scheme 5 — Timeline Narrative</p>
+
+  <div class="s5-wrapper">
+    <div class="s5-progress">
+      <div class="s5-progress-line"></div>
+      <div class="s5-progress-dot active" data-idx="0"></div>
+      <div class="s5-progress-dot" data-idx="1"></div>
+      <div class="s5-progress-dot" data-idx="2"></div>
+    </div>
+
+    <div class="s5-content">
+      <div class="s5-block active" data-block="0">
+        <div class="s5-number">01</div>
+        <h3>品牌方看你</h3>
+        <ul>
+          <li>第一看性价比——这是最现实的</li>
+          <li>第二看调性匹配——风格和品牌气质是否合</li>
+          <li>匹配了可以签年框，从KOL变朋友</li>
+          <li>深度绑定比接一单值钱得多</li>
+          <li>雷区：假数据、没试过产品就写、brief复读机</li>
+        </ul>
+        <div class="s5-block-divider"></div>
+      </div>
+
+      <div class="s5-block" data-block="1">
+        <div class="s5-number">02</div>
+        <h3>MCN看你</h3>
+        <ul>
+          <li>什么人MCN愿意给资源：内容能力强 + 会建立链接</li>
+          <li>数据稳定性 > 单条爆款——需要确定性</li>
+          <li>配合度和交付速度——品牌方有deadline</li>
+        </ul>
+        <div class="s5-block-divider"></div>
+      </div>
+
+      <div class="s5-block" data-block="2">
+        <div class="s5-number">03</div>
+        <h3>你该怎么做</h3>
+        <ul>
+          <li>数据要认真做好——品牌方最终要交付</li>
+          <li>一定要提前试用产品——给insight是加分项</li>
+          <li>找到你真正喜欢的品牌去深度合作</li>
+          <li>主动跟品牌方/MCN建立关系</li>
+        </ul>
+        <div class="s5-block-divider"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s5-sticky-quote">不要当假人。</div>
+</section>
+
+<div style="height: 60px; background: var(--bg);"></div>
+
+<script>
+// ===== 方案1：Tab切换 =====
+document.querySelectorAll('.s1-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const idx = parseInt(tab.dataset.col);
+    document.querySelectorAll('.s1-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.s1-col').forEach((col, i) => {
+      col.classList.remove('highlighted', 'dimmed');
+      if (i === idx) col.classList.add('highlighted');
+      else col.classList.add('dimmed');
+    });
+  });
+});
+
+// ===== 方案2：椅子翻页 =====
+document.querySelectorAll('.s2-chair').forEach(chair => {
+  chair.addEventListener('click', () => {
+    const card = chair.querySelector('.s2-card');
+    const isFlipped = card.classList.contains('flipped');
+    // 先关闭所有
+    document.querySelectorAll('.s2-card').forEach(c => c.classList.remove('flipped'));
+    // 如果之前没打开，则打开当前
+    if (!isFlipped) card.classList.add('flipped');
+  });
+});
+
+// ===== 方案3：Scroll触发气泡 =====
+const s3Observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.s3-bubble').forEach(b => s3Observer.observe(b));
+
+// ===== 方案5：Scroll触发时间线高亮 =====
+const s5Observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const idx = entry.target.dataset.block;
+    const dot = document.querySelector(`.s5-progress-dot[data-idx="${idx}"]`);
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      if (dot) dot.classList.add('active');
+    } else {
+      entry.target.classList.remove('active');
+      if (dot) dot.classList.remove('active');
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.s5-block').forEach(b => s5Observer.observe(b));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>引用块样式选择 — 分享会展示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300;1,9..144,700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('HuiwenMincho.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --blue: #2B7FD8;
+  --yellow: #F4D758;
+  --red: #E84A5F;
+  --ink: #1A1A2E;
+  --ink-light: #3d3d56;
+  --warm-white: #fefcf6;
+  --warm-cream: #faf6eb;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--warm-white);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.6;
+  padding: 60px 20px 120px;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.page-header h1 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.page-header p {
+  color: var(--ink-light);
+  font-size: 1rem;
+}
+
+.section {
+  margin-bottom: 100px;
+}
+
+.section-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 50px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.variant {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  position: relative;
+}
+
+.variant-label {
+  font-family: 'Fraunces', serif;
+  font-size: 0.75rem;
+  color: #999;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ===== GROUP 1: 不要当假人 ===== */
+
+/* 1-1: 上下粗横线夹文字 */
+.g1-v1 {
+  padding: 40px 0;
+  border-top: 5px solid var(--blue);
+  border-bottom: 5px solid var(--blue);
+  text-align: center;
+}
+.g1-v1 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.15em;
+}
+
+/* 1-2: 全黄底大字 */
+.g1-v2 {
+  background: var(--yellow);
+  padding: 50px 40px;
+  text-align: center;
+  border-radius: 0;
+}
+.g1-v2 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3.6rem;
+  font-weight: 900;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 rgba(255,255,255,0.3);
+  -webkit-text-stroke: 1px var(--ink);
+}
+
+/* 1-3: 超大Fraunces引号装饰+居中衬线体 */
+.g1-v3 {
+  text-align: center;
+  padding: 60px 40px;
+  position: relative;
+}
+.g1-v3::before {
+  content: '\201C';
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 12rem;
+  color: var(--blue);
+  opacity: 0.15;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+}
+.g1-v3 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+
+/* 1-4: 左红竖线+大字+底部小注 */
+.g1-v4 {
+  padding: 30px 0 30px 36px;
+  border-left: 6px solid var(--red);
+}
+.g1-v4 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.g1-v4 .note {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  opacity: 0.7;
+}
+
+/* 1-5: 反白深色背景 */
+.g1-v5 {
+  background: var(--ink);
+  padding: 60px 50px;
+  text-align: center;
+  border-radius: 4px;
+}
+.g1-v5 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3.4rem;
+  font-weight: 900;
+  color: var(--warm-white);
+  letter-spacing: 0.2em;
+}
+
+/* 1-6: 荧光笔黄色底划线效果 */
+.g1-v6 {
+  padding: 40px 0;
+  text-align: center;
+}
+.g1-v6 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--ink);
+  display: inline;
+  background: linear-gradient(to top, var(--yellow) 35%, transparent 35%);
+  padding: 0 8px;
+}
+
+/* 1-7: 手写体(Caveat)+下划线波浪 */
+.g1-v7 {
+  padding: 40px 0;
+  text-align: center;
+}
+.g1-v7 .text {
+  font-family: 'Caveat', cursive;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline wavy var(--red);
+  text-underline-offset: 10px;
+  text-decoration-thickness: 2px;
+}
+
+/* 1-8: 圆角大卡片+阴影+居中 */
+.g1-v8 {
+  background: var(--warm-cream);
+  padding: 60px 50px;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(26,26,46,0.08), 0 2px 8px rgba(26,26,46,0.04);
+  text-align: center;
+}
+.g1-v8 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* 1-9: 斜切色块背景 */
+.g1-v9 {
+  position: relative;
+  padding: 60px 50px;
+  text-align: center;
+  overflow: hidden;
+}
+.g1-v9::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -10%;
+  width: 120%;
+  height: 100%;
+  background: var(--blue);
+  transform: skewY(-3deg);
+  z-index: 0;
+}
+.g1-v9 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--warm-white);
+  position: relative;
+  z-index: 1;
+}
+
+/* 1-10: 极简——只有文字 */
+.g1-v10 {
+  padding: 50px 0;
+  text-align: center;
+}
+.g1-v10 .text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+/* ===== GROUP 2: 自媒体能带给你什么 ===== */
+
+/* 2-1: 左粗蓝竖线+大引号装饰 */
+.g2-v1 {
+  padding: 30px 0 30px 40px;
+  border-left: 5px solid var(--blue);
+  position: relative;
+}
+.g2-v1::before {
+  content: '\201C';
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 5rem;
+  color: var(--blue);
+  opacity: 0.25;
+  position: absolute;
+  top: -10px;
+  left: 40px;
+  line-height: 1;
+}
+.g2-v1 .text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.3rem;
+  line-height: 2.2;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+
+/* 2-2: 暖底卡片+上下分隔线+居中排列 */
+.g2-v2 {
+  background: var(--warm-cream);
+  padding: 50px 60px;
+  text-align: center;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.g2-v2 .text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  line-height: 2.4;
+  color: var(--ink);
+}
+
+/* 2-3: 每句一行、渐进缩进 */
+.g2-v3 {
+  padding: 40px 0;
+}
+.g2-v3 .line {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.g2-v3 .line:nth-child(1) { padding-left: 0; }
+.g2-v3 .line:nth-child(2) { padding-left: 60px; }
+.g2-v3 .line:nth-child(3) { padding-left: 120px; }
+
+/* 2-4: 杂志editorial：大引号+斜体第一句 */
+.g2-v4 {
+  padding: 40px 0;
+  position: relative;
+}
+.g2-v4 .quote-mark {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 8rem;
+  color: var(--yellow);
+  line-height: 0.6;
+  margin-bottom: 10px;
+}
+.g2-v4 .first-line {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.g2-v4 .rest {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 1.1rem;
+  line-height: 2;
+  color: var(--ink-light);
+}
+
+/* 2-5: 黄色满底banner */
+.g2-v5 {
+  background: var(--yellow);
+  padding: 50px 50px;
+  border-radius: 0;
+}
+.g2-v5 .text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.3rem;
+  line-height: 2.2;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 2-6: 三句分三块卡片并排 */
+.g2-v6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+.g2-v6 .card {
+  background: var(--warm-cream);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  border-top: 3px solid var(--blue);
+}
+.g2-v6 .card:nth-child(2) { border-top-color: var(--yellow); }
+.g2-v6 .card:nth-child(3) { border-top-color: var(--red); }
+.g2-v6 .card .text {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+/* 2-7: 反白深色底+黄accent line */
+.g2-v7 {
+  background: var(--ink);
+  padding: 50px 50px;
+  border-radius: 4px;
+  border-left: 4px solid var(--yellow);
+}
+.g2-v7 .text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  line-height: 2.2;
+  color: var(--warm-white);
+}
+
+/* 2-8: 虚线边框+角标"TAKEAWAY" */
+.g2-v8 {
+  border: 2px dashed var(--ink-light);
+  padding: 50px 45px;
+  position: relative;
+}
+.g2-v8 .badge {
+  position: absolute;
+  top: -12px;
+  left: 30px;
+  background: var(--warm-white);
+  padding: 2px 14px;
+  font-family: 'Fraunces', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+}
+.g2-v8 .text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.15rem;
+  line-height: 2.2;
+  color: var(--ink);
+}
+
+/* 2-9: 背景大字水印"复利"+前景正文 */
+.g2-v9 {
+  position: relative;
+  padding: 60px 40px;
+  overflow: hidden;
+}
+.g2-v9::before {
+  content: '复利';
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 10rem;
+  font-weight: 900;
+  color: var(--ink);
+  opacity: 0.04;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.g2-v9 .text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  line-height: 2.4;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+
+/* 2-10: 信纸风：横线底纹+手写标注 */
+.g2-v10 {
+  padding: 40px 40px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 38px,
+    rgba(26,26,46,0.06) 38px,
+    rgba(26,26,46,0.06) 39px
+  );
+  border-left: 3px solid var(--red);
+  position: relative;
+}
+.g2-v10 .text {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 1.1rem;
+  line-height: 2.5;
+  color: var(--ink);
+}
+.g2-v10 .annotation {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: var(--red);
+  transform: rotate(-5deg);
+}
+
+/* ===== GROUP 3: 带走这六句话 ===== */
+
+/* 3-1: 3×2网格卡片 */
+.g3-v1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.g3-v1 .card {
+  background: var(--warm-cream);
+  border-radius: 12px;
+  padding: 24px 22px;
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+}
+.g3-v1 .card:hover { border-left-color: var(--blue); transform: translateX(4px); }
+.g3-v1 .card:nth-child(2):hover { border-left-color: var(--yellow); }
+.g3-v1 .card:nth-child(3):hover { border-left-color: var(--red); }
+.g3-v1 .card:nth-child(4):hover { border-left-color: var(--blue); }
+.g3-v1 .card:nth-child(5):hover { border-left-color: var(--yellow); }
+.g3-v1 .card:nth-child(6):hover { border-left-color: var(--red); }
+.g3-v1 .card .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.g3-v1 .card .desc {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* 3-2: 竖排列表大编号 */
+.g3-v2 .item {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+}
+.g3-v2 .item:last-child { border-bottom: none; }
+.g3-v2 .num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--blue);
+  opacity: 0.6;
+  min-width: 60px;
+}
+.g3-v2 .content .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.g3-v2 .content .desc {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+}
+
+/* 3-3: 左右交错排列 zigzag */
+.g3-v3 .item {
+  padding: 20px 30px;
+  margin-bottom: 12px;
+  max-width: 70%;
+}
+.g3-v3 .item:nth-child(odd) { text-align: left; margin-right: auto; }
+.g3-v3 .item:nth-child(even) { text-align: right; margin-left: auto; }
+.g3-v3 .item .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.g3-v3 .item .desc {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+}
+.g3-v3 .item:nth-child(odd) { border-left: 3px solid var(--blue); }
+.g3-v3 .item:nth-child(even) { border-right: 3px solid var(--red); }
+
+/* 3-4: 时间轴/进度条 */
+.g3-v4 {
+  position: relative;
+  padding-left: 40px;
+}
+.g3-v4::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--blue), var(--yellow), var(--red));
+}
+.g3-v4 .item {
+  position: relative;
+  padding: 16px 0 28px 20px;
+}
+.g3-v4 .item::before {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--warm-white);
+}
+.g3-v4 .item:nth-child(2)::before { background: var(--blue); }
+.g3-v4 .item:nth-child(3)::before { background: var(--yellow); }
+.g3-v4 .item:nth-child(4)::before { background: var(--yellow); }
+.g3-v4 .item:nth-child(5)::before { background: var(--red); }
+.g3-v4 .item:nth-child(6)::before { background: var(--red); }
+.g3-v4 .item .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.g3-v4 .item .desc {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+}
+
+/* 3-5: 六角蜂窝/圆形排列 */
+.g3-v5 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+.g3-v5 .hex {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--warm-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  border: 2px solid rgba(26,26,46,0.06);
+}
+.g3-v5 .hex:nth-child(1) { border-color: var(--blue); }
+.g3-v5 .hex:nth-child(2) { border-color: var(--yellow); }
+.g3-v5 .hex:nth-child(3) { border-color: var(--red); }
+.g3-v5 .hex:nth-child(4) { border-color: var(--yellow); }
+.g3-v5 .hex:nth-child(5) { border-color: var(--red); }
+.g3-v5 .hex:nth-child(6) { border-color: var(--blue); }
+.g3-v5 .hex .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.g3-v5 .hex .desc {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+
+/* 3-6: 手风琴折叠样式（默认展开） */
+.g3-v6 .accordion-item {
+  border-bottom: 1px solid rgba(26,26,46,0.1);
+}
+.g3-v6 .accordion-item .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  cursor: pointer;
+}
+.g3-v6 .accordion-item .header .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.g3-v6 .accordion-item .header .icon {
+  font-size: 1.2rem;
+  color: var(--blue);
+  transform: rotate(45deg);
+}
+.g3-v6 .accordion-item .body {
+  padding: 0 0 18px 0;
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+/* 3-7: 标签墙badge */
+.g3-v7 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px 0;
+}
+.g3-v7 .tag {
+  padding: 14px 22px;
+  border-radius: 40px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--warm-cream);
+  border: 1.5px solid rgba(26,26,46,0.1);
+  transition: all 0.2s ease;
+}
+.g3-v7 .tag:nth-child(1) { border-color: var(--blue); background: rgba(43,127,216,0.06); }
+.g3-v7 .tag:nth-child(2) { border-color: var(--yellow); background: rgba(244,215,88,0.12); }
+.g3-v7 .tag:nth-child(3) { border-color: var(--red); background: rgba(232,74,95,0.06); }
+.g3-v7 .tag:nth-child(4) { border-color: var(--blue); background: rgba(43,127,216,0.06); }
+.g3-v7 .tag:nth-child(5) { border-color: var(--yellow); background: rgba(244,215,88,0.12); }
+.g3-v7 .tag:nth-child(6) { border-color: var(--red); background: rgba(232,74,95,0.06); }
+
+/* 3-8: 杂志spread：大标题占左1/3，内容占右2/3 */
+.g3-v8 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+.g3-v8 .left-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.4;
+  border-right: 2px solid var(--ink);
+  padding-right: 30px;
+}
+.g3-v8 .right-content .item {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+}
+.g3-v8 .right-content .item:last-child { border-bottom: none; }
+.g3-v8 .right-content .item .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.g3-v8 .right-content .item .desc {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+}
+
+/* 3-9: 每条带emoji图标+卡片，2列瀑布流 */
+.g3-v9 {
+  columns: 2;
+  column-gap: 18px;
+}
+.g3-v9 .card {
+  break-inside: avoid;
+  background: var(--warm-cream);
+  border-radius: 14px;
+  padding: 22px 20px;
+  margin-bottom: 18px;
+}
+.g3-v9 .card .emoji {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+.g3-v9 .card .title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.g3-v9 .card .desc {
+  font-size: 0.83rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* 3-10: 极简列表：左侧圆点交替色+文字 */
+.g3-v10 .item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+}
+.g3-v10 .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.g3-v10 .item:nth-child(1) .dot { background: var(--blue); }
+.g3-v10 .item:nth-child(2) .dot { background: var(--yellow); }
+.g3-v10 .item:nth-child(3) .dot { background: var(--red); }
+.g3-v10 .item:nth-child(4) .dot { background: var(--blue); }
+.g3-v10 .item:nth-child(5) .dot { background: var(--yellow); }
+.g3-v10 .item:nth-child(6) .dot { background: var(--red); }
+.g3-v10 .item .text {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.g3-v10 .item .text strong {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>引用块样式选择 — 分享会展示</h1>
+  <p>3 组 × 10 变体 = 30 个设计方向，选你喜欢的</p>
+</header>
+
+<!-- ============ GROUP 1 ============ -->
+<section class="section">
+  <h2 class="section-title">第一组：「不要当假人」— 金句冲击</h2>
+
+  <div class="variant">
+    <div class="variant-label">#1-1 上下粗横线</div>
+    <div class="g1-v1">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-2 全黄底大字</div>
+    <div class="g1-v2">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-3 Fraunces大引号装饰</div>
+    <div class="g1-v3">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-4 左红竖线+底注</div>
+    <div class="g1-v4">
+      <div class="text">不要当假人</div>
+      <div class="note">— 三视角 Section 总结</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-5 反白深色背景</div>
+    <div class="g1-v5">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-6 荧光笔划线</div>
+    <div class="g1-v6">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-7 手写体+波浪下划线</div>
+    <div class="g1-v7">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-8 圆角大卡片+阴影</div>
+    <div class="g1-v8">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-9 斜切蓝色色块</div>
+    <div class="g1-v9">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#1-10 极简·纯字号说话</div>
+    <div class="g1-v10">
+      <div class="text">不要当假人</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROUP 2 ============ -->
+<section class="section">
+  <h2 class="section-title">第二组：「自媒体能带给你什么」— 段落引用</h2>
+
+  <div class="variant">
+    <div class="variant-label">#2-1 左蓝竖线+大引号</div>
+    <div class="g2-v1">
+      <div class="text">自媒体 = 零成本使用媒体杠杆。每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-2 暖底卡片+上下分隔线</div>
+    <div class="g2-v2">
+      <div class="text">自媒体 = 零成本使用媒体杠杆。<br>每条好内容都在给你的数字资产加复利。<br>当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-3 渐进缩进（阶梯感）</div>
+    <div class="g2-v3">
+      <div class="line">自媒体 = 零成本使用媒体杠杆。</div>
+      <div class="line">每条好内容都在给你的数字资产加复利。</div>
+      <div class="line">当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-4 杂志Editorial</div>
+    <div class="g2-v4">
+      <div class="quote-mark">"</div>
+      <div class="first-line">自媒体 = 零成本使用媒体杠杆。</div>
+      <div class="rest">每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-5 黄色满底Banner</div>
+    <div class="g2-v5">
+      <div class="text">自媒体 = 零成本使用媒体杠杆。每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-6 三句分三块卡片</div>
+    <div class="g2-v6">
+      <div class="card"><div class="text">自媒体 = 零成本使用媒体杠杆。</div></div>
+      <div class="card"><div class="text">每条好内容都在给你的数字资产加复利。</div></div>
+      <div class="card"><div class="text">当你发现它在补充你的能量而不是消耗——方向就对了。</div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-7 反白深色底+黄色Accent</div>
+    <div class="g2-v7">
+      <div class="text">自媒体 = 零成本使用媒体杠杆。每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-8 虚线边框+角标</div>
+    <div class="g2-v8">
+      <span class="badge">TAKEAWAY</span>
+      <div class="text">自媒体 = 零成本使用媒体杠杆。每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-9 背景水印"复利"</div>
+    <div class="g2-v9">
+      <div class="text">自媒体 = 零成本使用媒体杠杆。每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#2-10 信纸风横线底纹</div>
+    <div class="g2-v10">
+      <span class="annotation">Key insight! ↓</span>
+      <div class="text">自媒体 = 零成本使用媒体杠杆。每条好内容都在给你的数字资产加复利。当你发现它在补充你的能量而不是消耗——方向就对了。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROUP 3 ============ -->
+<section class="section">
+  <h2 class="section-title">第三组：「带走这六句话」— 结构化收尾</h2>
+
+  <div class="variant">
+    <div class="variant-label">#3-1 3×2网格卡片（hover色条）</div>
+    <div class="g3-v1">
+      <div class="card"><div class="title">自媒体是你的杠杆</div><div class="desc">零成本、有复利、不需要任何人许可</div></div>
+      <div class="card"><div class="title">先找到自己</div><div class="desc">四圈模型+六个问题+原型实验，动态探索</div></div>
+      <div class="card"><div class="title">一边工作一边做</div><div class="desc">素材来自生活全维度，系统帮你省时间</div></div>
+      <div class="card"><div class="title">搭系统</div><div class="desc">能量日志做主体，工匠思维积累资本</div></div>
+      <div class="card"><div class="title">过程导向</div><div class="desc">关注进步而不是数据</div></div>
+      <div class="card"><div class="title">不要当假人</div><div class="desc">不发垃圾、不刷数据、珍惜信任、成为自己</div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-2 竖排列表大编号</div>
+    <div class="g3-v2">
+      <div class="item"><span class="num">01</span><div class="content"><div class="title">自媒体是你的杠杆</div><div class="desc">零成本、有复利、不需要任何人许可</div></div></div>
+      <div class="item"><span class="num">02</span><div class="content"><div class="title">先找到自己</div><div class="desc">四圈模型+六个问题+原型实验，动态探索</div></div></div>
+      <div class="item"><span class="num">03</span><div class="content"><div class="title">一边工作一边做</div><div class="desc">素材来自生活全维度，系统帮你省时间</div></div></div>
+      <div class="item"><span class="num">04</span><div class="content"><div class="title">搭系统</div><div class="desc">能量日志做主体，工匠思维积累资本</div></div></div>
+      <div class="item"><span class="num">05</span><div class="content"><div class="title">过程导向</div><div class="desc">关注进步而不是数据</div></div></div>
+      <div class="item"><span class="num">06</span><div class="content"><div class="title">不要当假人</div><div class="desc">不发垃圾、不刷数据、珍惜信任、成为自己</div></div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-3 左右交错Zigzag</div>
+    <div class="g3-v3">
+      <div class="item"><div class="title">自媒体是你的杠杆</div><div class="desc">零成本、有复利、不需要任何人许可</div></div>
+      <div class="item"><div class="title">先找到自己</div><div class="desc">四圈模型+六个问题+原型实验，动态探索</div></div>
+      <div class="item"><div class="title">一边工作一边做</div><div class="desc">素材来自生活全维度，系统帮你省时间</div></div>
+      <div class="item"><div class="title">搭系统</div><div class="desc">能量日志做主体，工匠思维积累资本</div></div>
+      <div class="item"><div class="title">过程导向</div><div class="desc">关注进步而不是数据</div></div>
+      <div class="item"><div class="title">不要当假人</div><div class="desc">不发垃圾、不刷数据、珍惜信任、成为自己</div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-4 时间轴/进度条</div>
+    <div class="g3-v4">
+      <div class="item"><div class="title">自媒体是你的杠杆</div><div class="desc">零成本、有复利、不需要任何人许可</div></div>
+      <div class="item"><div class="title">先找到自己</div><div class="desc">四圈模型+六个问题+原型实验，动态探索</div></div>
+      <div class="item"><div class="title">一边工作一边做</div><div class="desc">素材来自生活全维度，系统帮你省时间</div></div>
+      <div class="item"><div class="title">搭系统</div><div class="desc">能量日志做主体，工匠思维积累资本</div></div>
+      <div class="item"><div class="title">过程导向</div><div class="desc">关注进步而不是数据</div></div>
+      <div class="item"><div class="title">不要当假人</div><div class="desc">不发垃圾、不刷数据、珍惜信任、成为自己</div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-5 圆形排列</div>
+    <div class="g3-v5">
+      <div class="hex"><div class="title">自媒体是你的杠杆</div><div class="desc">零成本、有复利、不需要许可</div></div>
+      <div class="hex"><div class="title">先找到自己</div><div class="desc">四圈模型+六个问题+原型实验</div></div>
+      <div class="hex"><div class="title">一边工作一边做</div><div class="desc">素材来自生活全维度</div></div>
+      <div class="hex"><div class="title">搭系统</div><div class="desc">能量日志+工匠思维</div></div>
+      <div class="hex"><div class="title">过程导向</div><div class="desc">关注进步而不是数据</div></div>
+      <div class="hex"><div class="title">不要当假人</div><div class="desc">不发垃圾、珍惜信任</div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-6 手风琴折叠（默认展开）</div>
+    <div class="g3-v6">
+      <div class="accordion-item"><div class="header"><span class="title">自媒体是你的杠杆</span><span class="icon">+</span></div><div class="body">零成本、有复利、不需要任何人许可</div></div>
+      <div class="accordion-item"><div class="header"><span class="title">先找到自己</span><span class="icon">+</span></div><div class="body">四圈模型+六个问题+原型实验，动态探索</div></div>
+      <div class="accordion-item"><div class="header"><span class="title">一边工作一边做</span><span class="icon">+</span></div><div class="body">素材来自生活全维度，系统帮你省时间</div></div>
+      <div class="accordion-item"><div class="header"><span class="title">搭系统</span><span class="icon">+</span></div><div class="body">能量日志做主体，工匠思维积累资本</div></div>
+      <div class="accordion-item"><div class="header"><span class="title">过程导向</span><span class="icon">+</span></div><div class="body">关注进步而不是数据</div></div>
+      <div class="accordion-item"><div class="header"><span class="title">不要当假人</span><span class="icon">+</span></div><div class="body">不发垃圾、不刷数据、珍惜信任、成为自己</div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-7 标签墙Badge</div>
+    <div class="g3-v7">
+      <span class="tag">自媒体是你的杠杆</span>
+      <span class="tag">先找到自己</span>
+      <span class="tag">一边工作一边做</span>
+      <span class="tag">搭系统</span>
+      <span class="tag">过程导向</span>
+      <span class="tag">不要当假人</span>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-8 杂志Spread（左标题+右内容）</div>
+    <div class="g3-v8">
+      <div class="left-title">带走<br>这六句话</div>
+      <div class="right-content">
+        <div class="item"><div class="title">自媒体是你的杠杆</div><div class="desc">零成本、有复利、不需要任何人许可</div></div>
+        <div class="item"><div class="title">先找到自己</div><div class="desc">四圈模型+六个问题+原型实验，动态探索</div></div>
+        <div class="item"><div class="title">一边工作一边做</div><div class="desc">素材来自生活全维度，系统帮你省时间</div></div>
+        <div class="item"><div class="title">搭系统</div><div class="desc">能量日志做主体，工匠思维积累资本</div></div>
+        <div class="item"><div class="title">过程导向</div><div class="desc">关注进步而不是数据</div></div>
+        <div class="item"><div class="title">不要当假人</div><div class="desc">不发垃圾、不刷数据、珍惜信任、成为自己</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-9 Emoji图标+2列瀑布流</div>
+    <div class="g3-v9">
+      <div class="card"><div class="emoji">🔱</div><div class="title">自媒体是你的杠杆</div><div class="desc">零成本、有复利、不需要任何人许可</div></div>
+      <div class="card"><div class="emoji">🪞</div><div class="title">先找到自己</div><div class="desc">四圈模型+六个问题+原型实验，动态探索</div></div>
+      <div class="card"><div class="emoji">⚡</div><div class="title">一边工作一边做</div><div class="desc">素材来自生活全维度，系统帮你省时间</div></div>
+      <div class="card"><div class="emoji">🏗️</div><div class="title">搭系统</div><div class="desc">能量日志做主体，工匠思维积累资本</div></div>
+      <div class="card"><div class="emoji">🌱</div><div class="title">过程导向</div><div class="desc">关注进步而不是数据</div></div>
+      <div class="card"><div class="emoji">🎭</div><div class="title">不要当假人</div><div class="desc">不发垃圾、不刷数据、珍惜信任、成为自己</div></div>
+    </div>
+  </div>
+
+  <div class="variant">
+    <div class="variant-label">#3-10 极简列表·交替圆点</div>
+    <div class="g3-v10">
+      <div class="item"><span class="dot"></span><div class="text"><strong>自媒体是你的杠杆</strong> — 零成本、有复利、不需要任何人许可</div></div>
+      <div class="item"><span class="dot"></span><div class="text"><strong>先找到自己</strong> — 四圈模型+六个问题+原型实验，动态探索</div></div>
+      <div class="item"><span class="dot"></span><div class="text"><strong>一边工作一边做</strong> — 素材来自生活全维度，系统帮你省时间</div></div>
+      <div class="item"><span class="dot"></span><div class="text"><strong>搭系统</strong> — 能量日志做主体，工匠思维积累资本</div></div>
+      <div class="item"><span class="dot"></span><div class="text"><strong>过程导向</strong> — 关注进步而不是数据</div></div>
+      <div class="item"><span class="dot"></span><div class="text"><strong>不要当假人</strong> — 不发垃圾、不刷数据、珍惜信任、成为自己</div></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

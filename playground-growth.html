@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>账号增长 · 10种图示方案 Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #2B7FD8;
+  --yellow: #F4D758;
+  --red: #E84A5F;
+  --bg: #fefcf6;
+  --text: #1A1A2E;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 32px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 48px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+nav a {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+nav a:hover {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.section {
+  max-width: 500px;
+  margin: 0 auto 64px;
+  padding: 32px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eee;
+}
+
+.section-label {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+}
+
+hr.divider {
+  border: none;
+  border-top: 2px dashed #e0e0e0;
+  margin: 64px auto;
+  max-width: 500px;
+}
+
+/* ===== 方案1: 水平进度条 ===== */
+.progress-bar-wrapper {
+  width: 100%;
+}
+.progress-dates {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 6px;
+}
+.progress-track {
+  width: 100%;
+  height: 32px;
+  background: #f0f0f0;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--yellow), var(--blue));
+  border-radius: 16px;
+}
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.progress-labels .left {
+  font-size: 0.85rem;
+  color: #888;
+}
+.progress-labels .right {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+.progress-tags {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-family: 'Caveat', cursive;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+/* ===== 方案2: 大数字对比 ===== */
+.big-number-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.big-number-item {
+  text-align: center;
+}
+.big-number-item .num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+}
+.big-number-item .num.old { color: #aaa; }
+.big-number-item .num.new { color: var(--blue); }
+.big-number-item .meta {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 4px;
+}
+.big-number-arrow {
+  font-size: 2rem;
+  color: var(--red);
+}
+
+/* ===== 方案3: 阶梯图 ===== */
+.stairs-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  height: 160px;
+  padding-top: 20px;
+}
+.stair {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  flex: 1;
+}
+.stair-block {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+}
+.stair-block.step1 {
+  height: 80px;
+  background: #f0f0f0;
+  border: 2px solid #ddd;
+}
+.stair-block.step2 {
+  height: 140px;
+  background: linear-gradient(180deg, var(--blue) 0%, #1a5fa0 100%);
+  color: #fff;
+}
+.stair-num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+}
+.stair-block.step1 .stair-num { color: #888; }
+.stair-meta {
+  font-size: 0.7rem;
+  margin-top: 4px;
+  text-align: center;
+}
+.stair-block.step1 .stair-meta { color: #aaa; }
+.stair-block.step2 .stair-meta { color: rgba(255,255,255,0.8); }
+
+/* ===== 方案4: 圆环对比 ===== */
+.rings-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.ring-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ring-svg { margin-bottom: 12px; }
+.ring-num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.ring-meta {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* ===== 方案5: SVG斜线 ===== */
+.line-chart-wrapper {
+  width: 100%;
+}
+.line-chart-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 120px;
+  position: relative;
+}
+.line-chart-row svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.line-endpoint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+.line-endpoint.start { align-self: flex-end; }
+.line-endpoint.end { align-self: flex-start; }
+.line-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.line-dot.dot-start { background: var(--yellow); }
+.line-dot.dot-end { background: var(--blue); }
+.line-text {
+  text-align: center;
+  margin-top: 8px;
+}
+.line-text .num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1rem;
+}
+.line-text .meta {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+/* ===== 方案6: 竖向柱状对比 ===== */
+.bars-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 48px;
+  height: 180px;
+}
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bar-num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+.bar-rect {
+  width: 64px;
+  border-radius: 8px 8px 0 0;
+}
+.bar-rect.bar1 {
+  height: 70px;
+  background: #e0e0e0;
+}
+.bar-rect.bar2 {
+  height: 150px;
+  background: linear-gradient(180deg, var(--blue), #1a5fa0);
+}
+.bar-meta {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* ===== 方案7: 卡片对比 ===== */
+.cards-row {
+  display: flex;
+  gap: 16px;
+}
+.compare-card {
+  flex: 1;
+  padding: 20px 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+.compare-card.old-card {
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+}
+.compare-card.new-card {
+  background: linear-gradient(135deg, #e8f4fd, #dbeafe);
+  border: 2px solid var(--blue);
+}
+.compare-card .card-date {
+  font-size: 0.75rem;
+  color: #999;
+  margin-bottom: 8px;
+}
+.compare-card .card-num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+}
+.compare-card.old-card .card-num { color: #aaa; }
+.compare-card.new-card .card-num { color: var(--blue); }
+.compare-card .card-tag {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+.compare-card.old-card .card-tag {
+  background: #e8e8e8;
+  color: #888;
+}
+.compare-card.new-card .card-tag {
+  background: var(--yellow);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ===== 方案8: 时间轴水平 ===== */
+.timeline-h {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 20px;
+}
+.timeline-line {
+  position: absolute;
+  top: 28px;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg, #ddd, var(--blue));
+  border-radius: 2px;
+}
+.timeline-node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+.timeline-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #ddd;
+  margin-bottom: 12px;
+}
+.timeline-dot.dot1 { background: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
+.timeline-dot.dot2 { background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.timeline-info {
+  text-align: center;
+}
+.timeline-info .t-date {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.timeline-info .t-num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.2rem;
+  margin: 2px 0;
+}
+.timeline-info .t-tag {
+  font-size: 0.7rem;
+  color: #888;
+  font-family: 'Caveat', cursive;
+}
+
+/* ===== 方案9: 波浪曲线 ===== */
+.wave-wrapper {
+  width: 100%;
+  position: relative;
+  height: 180px;
+}
+.wave-wrapper svg {
+  width: 100%;
+  height: 120px;
+}
+.wave-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+}
+.wave-point.wp-start {
+  left: 32px;
+  bottom: 20px;
+}
+.wave-point.wp-end {
+  right: 32px;
+  top: 0;
+}
+.wave-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+.wave-dot.wd-start { background: var(--yellow); }
+.wave-dot.wd-end { background: var(--blue); }
+.wave-label {
+  text-align: center;
+  margin-top: 6px;
+}
+.wave-label .wl-num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+.wave-label .wl-meta {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+/* ===== 方案10: 仪表盘 ===== */
+.dashboard-row {
+  display: flex;
+  gap: 16px;
+}
+.metric-card {
+  flex: 1;
+  padding: 20px 16px;
+  border-radius: 12px;
+  background: #f9f9f9;
+  border: 1px solid #eee;
+}
+.metric-card .mc-label {
+  font-size: 0.7rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.metric-card .mc-num {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--text);
+}
+.metric-card .mc-tag {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 4px;
+}
+.metric-card .mc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.mc-badge.up {
+  background: #e6f9ee;
+  color: #10b981;
+}
+.mc-badge .arrow-up {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 6px solid #10b981;
+}
+</style>
+</head>
+<body>
+
+<h1>账号增长 · 图示方案</h1>
+<p class="subtitle">10 variations — pick your favorite</p>
+
+<nav>
+  <a href="#s1">1. 进度条</a>
+  <a href="#s2">2. 大数字</a>
+  <a href="#s3">3. 阶梯</a>
+  <a href="#s4">4. 圆环</a>
+  <a href="#s5">5. 斜线</a>
+  <a href="#s6">6. 柱状</a>
+  <a href="#s7">7. 卡片</a>
+  <a href="#s8">8. 时间轴</a>
+  <a href="#s9">9. 波浪</a>
+  <a href="#s10">10. 仪表盘</a>
+</nav>
+
+<!-- ==================== 方案1 ==================== -->
+<div class="section" id="s1">
+  <div class="section-label">Scheme 01</div>
+  <div class="section-title">水平进度条</div>
+  <div class="progress-bar-wrapper">
+    <div class="progress-dates">
+      <span>2025.12</span>
+      <span>2026</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="progress-labels">
+      <span class="left">1.2万粉</span>
+      <span class="right">2.6万粉</span>
+    </div>
+    <div class="progress-tags">
+      <span>建筑设计</span>
+      <span>AI赛道</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案2 ==================== -->
+<div class="section" id="s2">
+  <div class="section-label">Scheme 02</div>
+  <div class="section-title">大数字对比</div>
+  <div class="big-number-row">
+    <div class="big-number-item">
+      <div class="num old">1.2万</div>
+      <div class="meta">2025.12 · 建筑设计</div>
+    </div>
+    <div class="big-number-arrow">→</div>
+    <div class="big-number-item">
+      <div class="num new">2.6万</div>
+      <div class="meta">2026 · AI赛道</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案3 ==================== -->
+<div class="section" id="s3">
+  <div class="section-label">Scheme 03</div>
+  <div class="section-title">阶梯图</div>
+  <div class="stairs-wrapper">
+    <div class="stair">
+      <div class="stair-block step1">
+        <div class="stair-num">1.2万</div>
+        <div class="stair-meta">2025.12<br>建筑设计</div>
+      </div>
+    </div>
+    <div class="stair">
+      <div class="stair-block step2">
+        <div class="stair-num">2.6万</div>
+        <div class="stair-meta">2026<br>AI赛道</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案4 ==================== -->
+<div class="section" id="s4">
+  <div class="section-label">Scheme 04</div>
+  <div class="section-title">圆环对比</div>
+  <div class="rings-row">
+    <div class="ring-item">
+      <svg class="ring-svg" width="100" height="100" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#eee" stroke-width="10"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#ccc" stroke-width="10"
+          stroke-dasharray="115 251" stroke-dashoffset="-63" stroke-linecap="round"/>
+      </svg>
+      <div class="ring-num" style="color:#aaa">1.2万粉</div>
+      <div class="ring-meta">2025.12 · 建筑设计</div>
+    </div>
+    <div class="ring-item">
+      <svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#eee" stroke-width="12"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="var(--blue)" stroke-width="12"
+          stroke-dasharray="251 301" stroke-dashoffset="-75" stroke-linecap="round"/>
+      </svg>
+      <div class="ring-num" style="color:var(--blue)">2.6万粉</div>
+      <div class="ring-meta">2026 · AI赛道</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案5 ==================== -->
+<div class="section" id="s5">
+  <div class="section-label">Scheme 05</div>
+  <div class="section-title">SVG斜线（简洁版）</div>
+  <div class="line-chart-wrapper">
+    <div class="line-chart-row">
+      <svg viewBox="0 0 400 120" preserveAspectRatio="none" style="position:absolute;top:0;left:0;width:100%;height:100%;">
+        <line x1="50" y1="100" x2="350" y2="20" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="line-endpoint start">
+        <div class="line-dot dot-start"></div>
+        <div class="line-text">
+          <div class="num">1.2万</div>
+          <div class="meta">2025.12 · 建筑设计</div>
+        </div>
+      </div>
+      <div class="line-endpoint end">
+        <div class="line-dot dot-end"></div>
+        <div class="line-text">
+          <div class="num" style="color:var(--blue)">2.6万</div>
+          <div class="meta">2026 · AI赛道</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案6 ==================== -->
+<div class="section" id="s6">
+  <div class="section-label">Scheme 06</div>
+  <div class="section-title">竖向柱状对比</div>
+  <div class="bars-row">
+    <div class="bar-item">
+      <div class="bar-num" style="color:#aaa">1.2万</div>
+      <div class="bar-rect bar1"></div>
+      <div class="bar-meta">2025.12<br>建筑设计</div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-num" style="color:var(--blue)">2.6万</div>
+      <div class="bar-rect bar2"></div>
+      <div class="bar-meta">2026<br>AI赛道</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案7 ==================== -->
+<div class="section" id="s7">
+  <div class="section-label">Scheme 07</div>
+  <div class="section-title">卡片对比</div>
+  <div class="cards-row">
+    <div class="compare-card old-card">
+      <div class="card-date">2025.12</div>
+      <div class="card-num">1.2万</div>
+      <div class="card-tag">建筑设计</div>
+    </div>
+    <div class="compare-card new-card">
+      <div class="card-date">2026</div>
+      <div class="card-num">2.6万</div>
+      <div class="card-tag">AI赛道</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案8 ==================== -->
+<div class="section" id="s8">
+  <div class="section-label">Scheme 08</div>
+  <div class="section-title">时间轴水平</div>
+  <div class="timeline-h">
+    <div class="timeline-line"></div>
+    <div class="timeline-node">
+      <div class="timeline-dot dot1"></div>
+      <div class="timeline-info">
+        <div class="t-date">2025.12</div>
+        <div class="t-num">1.2万</div>
+        <div class="t-tag">建筑设计</div>
+      </div>
+    </div>
+    <div class="timeline-node">
+      <div class="timeline-dot dot2"></div>
+      <div class="timeline-info">
+        <div class="t-date">2026</div>
+        <div class="t-num" style="color:var(--blue)">2.6万</div>
+        <div class="t-tag">AI赛道</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案9 ==================== -->
+<div class="section" id="s9">
+  <div class="section-label">Scheme 09</div>
+  <div class="section-title">波浪曲线</div>
+  <div class="wave-wrapper">
+    <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+      <path d="M 40 115 C 120 110, 180 60, 360 25" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="wave-point wp-start">
+      <div class="wave-dot wd-start"></div>
+      <div class="wave-label">
+        <div class="wl-num">1.2万</div>
+        <div class="wl-meta">2025.12 · 建筑设计</div>
+      </div>
+    </div>
+    <div class="wave-point wp-end">
+      <div class="wave-dot wd-end"></div>
+      <div class="wave-label">
+        <div class="wl-num" style="color:var(--blue)">2.6万</div>
+        <div class="wl-meta">2026 · AI赛道</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ==================== 方案10 ==================== -->
+<div class="section" id="s10">
+  <div class="section-label">Scheme 10</div>
+  <div class="section-title">数据仪表盘风</div>
+  <div class="dashboard-row">
+    <div class="metric-card">
+      <div class="mc-label">Before · 2025.12</div>
+      <div class="mc-num">1.2万</div>
+      <div class="mc-tag">建筑设计</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">After · 2026</div>
+      <div class="mc-num" style="color:var(--blue)">2.6万</div>
+      <div class="mc-tag">AI赛道</div>
+      <div class="mc-badge up">
+        <span class="arrow-up"></span>
+        +117%
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height:80px"></div>
+
+</body>
+</html>

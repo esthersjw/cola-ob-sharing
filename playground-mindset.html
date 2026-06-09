@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心态 Playground — 5 Layouts</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,700&family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@300;400;500;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #2B7FD8;
+  --yellow: #F4D758;
+  --red: #E84A5F;
+  --bg: #fefcf6;
+  --bg-warm: #faf6eb;
+  --text: #1A1A2E;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* === NAV === */
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(254,252,246,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  font-size: 13px;
+}
+.top-nav a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 4px 12px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.top-nav a:hover { background: rgba(43,127,216,0.08); }
+.top-nav .label {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: var(--blue);
+  margin-right: 16px;
+}
+
+/* === SECTION === */
+.section {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+  position: relative;
+}
+.section::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 24px; right: 32px;
+  font-family: 'Caveat', cursive;
+  font-size: 14px;
+  color: rgba(26,26,46,0.3);
+}
+
+/* === LEFT STICKY === */
+.left-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 48px;
+  border-right: 1px solid rgba(26,26,46,0.06);
+  background: var(--bg-warm);
+}
+.left-sticky h2 {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.left-sticky .sub {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: rgba(26,26,46,0.5);
+}
+
+/* === RIGHT CONTENT === */
+.right-content {
+  padding: 80px 48px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* === DIVIDER between sections === */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+}
+.section-divider span {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: rgba(26,26,46,0.35);
+  padding: 4px 20px;
+  border: 1px dashed rgba(26,26,46,0.15);
+  border-radius: 20px;
+}
+
+/* ========== SCHEME 1: ACCORDION ========== */
+.accordion-item {
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+}
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+.accordion-header:hover { color: var(--blue); }
+.accordion-arrow {
+  width: 20px; height: 20px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.accordion-arrow svg { display: block; }
+.accordion-item.open .accordion-arrow { transform: rotate(90deg); }
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding-left: 32px;
+}
+.accordion-item.open .accordion-body { max-height: 600px; }
+.accordion-body-inner { padding-bottom: 20px; font-size: 14px; line-height: 1.8; }
+.accordion-item.danger .accordion-body-inner {
+  border-left: 3px solid var(--red);
+  padding-left: 16px;
+}
+.accordion-item.positive .accordion-body-inner {
+  border-left: 3px solid var(--blue);
+  padding-left: 16px;
+}
+
+/* ========== SCHEME 2: CARD STACK ========== */
+.card-stack-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 380px;
+  margin: 0 auto;
+}
+.stack-card {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  padding: 36px 32px;
+  cursor: grab;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.stack-card:active { cursor: grabbing; }
+.stack-card h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.stack-card.c0 { background: #fdf8ed; }
+.stack-card.c1 { background: #edf5fc; }
+.stack-card.c2 { background: #fdedf0; }
+.stack-card.c3 { background: #fdf8e0; }
+
+.stack-card[data-pos="0"] { transform: translate(0,0) scale(1); z-index: 4; opacity: 1; }
+.stack-card[data-pos="1"] { transform: translate(6px,6px) scale(0.97); z-index: 3; opacity: 0.7; }
+.stack-card[data-pos="2"] { transform: translate(12px,12px) scale(0.94); z-index: 2; opacity: 0.4; }
+.stack-card[data-pos="3"] { transform: translate(18px,18px) scale(0.91); z-index: 1; opacity: 0.2; }
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(26,26,46,0.15);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.dot.active { background: var(--blue); transform: scale(1.3); }
+
+/* ========== SCHEME 3: DO/DON'T COLUMNS ========== */
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  max-width: 680px;
+}
+.do-col, .dont-col { padding: 24px; }
+.do-col h4, .dont-col h4 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+.do-col h4 { color: var(--blue); }
+.dont-col h4 { color: var(--red); }
+.do-dont .divider-line {
+  background: linear-gradient(to bottom, transparent, rgba(26,26,46,0.15), transparent);
+}
+.do-col .item, .dont-col .item {
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+.do-col .item {
+  background: rgba(43,127,216,0.05);
+  border-left: 3px solid var(--blue);
+}
+.dont-col .item {
+  background: rgba(232,74,95,0.05);
+  border-left: 3px solid var(--red);
+}
+.do-col .item strong, .dont-col .item strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+/* ========== SCHEME 4: TIMELINE ========== */
+.timeline { position: relative; padding-left: 80px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 32px; top: 0; bottom: 0;
+  width: 1px;
+  border-left: 2px dashed rgba(26,26,46,0.12);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+.tl-circle {
+  position: absolute;
+  left: -68px; top: 0;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: white;
+  background: var(--blue);
+}
+.tl-item.danger .tl-circle { background: var(--red); }
+.tl-item h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.tl-item p { font-size: 14px; line-height: 1.8; }
+
+/* ========== SCHEME 5: EDITORIAL ========== */
+.editorial { max-width: 560px; }
+.editorial .quote-block {
+  position: relative;
+  padding: 32px 0 32px 32px;
+  margin-bottom: 48px;
+}
+.editorial .quote-block::before {
+  content: '"';
+  position: absolute;
+  left: -8px; top: -8px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 80px;
+  color: rgba(43,127,216,0.15);
+  line-height: 1;
+}
+.editorial .quote-block h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.editorial .quote-block p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.editorial .ban-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  background: rgba(26,26,46,0.04);
+  border-radius: 4px;
+  font-size: 13px;
+  color: rgba(26,26,46,0.6);
+}
+.editorial .ban-strip .strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+}
+.editorial .ban-strip .reason { font-size: 12px; color: rgba(26,26,46,0.4); margin-left: auto; }
+
+.editorial .highlight-note {
+  position: relative;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  background: rgba(244,215,88,0.18);
+  border-left: 3px solid var(--yellow);
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.editorial .highlight-note strong { font-weight: 700; }
+
+.editorial .section-label {
+  font-family: 'Caveat', cursive;
+  font-size: 14px;
+  color: rgba(26,26,46,0.35);
+  margin-bottom: 16px;
+  margin-top: 40px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 860px) {
+  .section { grid-template-columns: 1fr; }
+  .left-sticky {
+    position: relative;
+    height: auto;
+    padding: 48px 24px 32px;
+    border-right: none;
+    border-bottom: 1px solid rgba(26,26,46,0.06);
+  }
+  .right-content { padding: 40px 24px; min-height: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="label">Mindset Playground</span>
+  <a href="#s1">01 手风琴</a>
+  <a href="#s2">02 卡片堆叠</a>
+  <a href="#s3">03 对比双列</a>
+  <a href="#s4">04 时间线</a>
+  <a href="#s5">05 杂志</a>
+</nav>
+
+<!-- ==================== SCHEME 1 ==================== -->
+<div style="height:56px"></div>
+<section class="section" id="s1" data-label="方案 01 · 手风琴展开">
+  <div class="left-sticky">
+    <h2>Process<br>over Result</h2>
+    <p class="sub">focus on growth, not metrics ✦</p>
+  </div>
+  <div class="right-content">
+    <div class="accordion-wrap">
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          核心原则一：过程导向
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          数据焦虑的本质是结果导向——你在用一个你控制不了的东西（算法推荐）来评判自己。<br><br>
+          把注意力拉回过程：<strong>"我这次有没有比上次进步？创作的时候有没有在心流中？"</strong>焦虑就消失了。<br><br>
+          具体操作：做 → 观察 → 纠正 → 继续。
+        </div></div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          核心原则二：让它补充你的能量
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          如果做内容让你越来越累，方向或表达方式可能跟你不匹配。<br><br>
+          当它变成<strong>"休息的时候特别想分享"</strong>的时候，坚持就不是问题了。
+        </div></div>
+      </div>
+
+      <div class="accordion-item danger">
+        <div class="accordion-header">
+          <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          禁止项
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <strong>日更100条</strong> — 在向互联网传输垃圾<br><br>
+          <strong>纯AI生成不review就发</strong> — 没有经过你的思考和判断，不能构成任何效用<br><br>
+          <strong>什么商单都接</strong> — 不要为了短期收入毁掉长期信任
+        </div></div>
+      </div>
+
+      <div class="accordion-item positive">
+        <div class="accordion-header">
+          <span class="accordion-arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          应该做的事
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <strong>珍惜信任</strong> — 互联网上这份信任是你最珍贵的数字资产<br><br>
+          <strong>对自己负责</strong> — 不是"允许垃圾产出"，但一定要坚持执行<br><br>
+          <strong>断更不可怕</strong> — 那段经历本身就是素材
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span>✦ next layout ✦</span></div>
+
+<!-- ==================== SCHEME 2 ==================== -->
+<section class="section" id="s2" data-label="方案 02 · 卡片堆叠">
+  <div class="left-sticky">
+    <h2>Process<br>over Result</h2>
+    <p class="sub">focus on growth, not metrics ✦</p>
+  </div>
+  <div class="right-content">
+    <div class="card-stack-container" id="cardStack">
+      <div class="stack-card c0" data-pos="0">
+        <h4>核心原则一：过程导向</h4>
+        <p>数据焦虑的本质是结果导向——你在用一个你控制不了的东西（算法推荐）来评判自己。</p>
+        <p style="margin-top:12px">把注意力拉回过程：<strong>"我这次有没有比上次进步？创作的时候有没有在心流中？"</strong>焦虑就消失了。</p>
+        <p style="margin-top:12px">具体操作：做 → 观察 → 纠正 → 继续。</p>
+      </div>
+      <div class="stack-card c1" data-pos="1">
+        <h4>核心原则二：让它补充你的能量</h4>
+        <p>如果做内容让你越来越累，方向或表达方式可能跟你不匹配。</p>
+        <p style="margin-top:12px">当它变成<strong>"休息的时候特别想分享"</strong>的时候，坚持就不是问题了。</p>
+      </div>
+      <div class="stack-card c2" data-pos="2">
+        <h4>禁止项</h4>
+        <p><strong>日更100条</strong> — 在向互联网传输垃圾</p>
+        <p style="margin-top:8px"><strong>纯AI生成不review就发</strong> — 没有经过你的思考和判断，不能构成任何效用</p>
+        <p style="margin-top:8px"><strong>什么商单都接</strong> — 不要为了短期收入毁掉长期信任</p>
+      </div>
+      <div class="stack-card c3" data-pos="3">
+        <h4>应该做的事</h4>
+        <p><strong>珍惜信任</strong> — 互联网上这份信任是你最珍贵的数字资产</p>
+        <p style="margin-top:8px"><strong>对自己负责</strong> — 不是"允许垃圾产出"，但一定要坚持执行</p>
+        <p style="margin-top:8px"><strong>断更不可怕</strong> — 那段经历本身就是素材</p>
+      </div>
+    </div>
+    <div class="dots" id="cardDots">
+      <span class="dot active" data-i="0"></span>
+      <span class="dot" data-i="1"></span>
+      <span class="dot" data-i="2"></span>
+      <span class="dot" data-i="3"></span>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span>✦ next layout ✦</span></div>
+
+<!-- ==================== SCHEME 3 ==================== -->
+<section class="section" id="s3" data-label="方案 03 · 对比双列">
+  <div class="left-sticky">
+    <h2>Process<br>over Result</h2>
+    <p class="sub">focus on growth, not metrics ✦</p>
+  </div>
+  <div class="right-content">
+    <div class="do-dont">
+      <div class="do-col">
+        <h4>✓ DO</h4>
+        <div class="item">
+          <strong>过程导向</strong>
+          把注意力拉回过程："我这次有没有比上次进步？创作的时候有没有在心流中？"焦虑就消失了。<br>
+          做 → 观察 → 纠正 → 继续。
+        </div>
+        <div class="item">
+          <strong>让它补充你的能量</strong>
+          当做内容变成"休息的时候特别想分享"的时候，坚持就不是问题了。
+        </div>
+        <div class="item">
+          <strong>珍惜信任</strong>
+          互联网上这份信任是你最珍贵的数字资产。
+        </div>
+        <div class="item">
+          <strong>对自己负责</strong>
+          不是"允许垃圾产出"，但一定要坚持执行。
+        </div>
+        <div class="item">
+          <strong>断更不可怕</strong>
+          那段经历本身就是素材。
+        </div>
+      </div>
+      <div class="divider-line"></div>
+      <div class="dont-col">
+        <h4>✕ DON'T</h4>
+        <div class="item">
+          <strong>日更100条</strong>
+          在向互联网传输垃圾。
+        </div>
+        <div class="item">
+          <strong>纯AI生成不review就发</strong>
+          没有经过你的思考和判断，不能构成任何效用。
+        </div>
+        <div class="item">
+          <strong>什么商单都接</strong>
+          不要为了短期收入毁掉长期信任。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span>✦ next layout ✦</span></div>
+
+<!-- ==================== SCHEME 4 ==================== -->
+<section class="section" id="s4" data-label="方案 04 · 时间线">
+  <div class="left-sticky">
+    <h2>Process<br>over Result</h2>
+    <p class="sub">focus on growth, not metrics ✦</p>
+  </div>
+  <div class="right-content">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-circle">01</div>
+        <h4>过程导向</h4>
+        <p>数据焦虑的本质是结果导向——你在用一个你控制不了的东西（算法推荐）来评判自己。把注意力拉回过程：<strong>"我这次有没有比上次进步？创作的时候有没有在心流中？"</strong>焦虑就消失了。具体操作：做 → 观察 → 纠正 → 继续。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-circle">02</div>
+        <h4>让它补充你的能量</h4>
+        <p>如果做内容让你越来越累，方向或表达方式可能跟你不匹配。当它变成<strong>"休息的时候特别想分享"</strong>的时候，坚持就不是问题了。</p>
+      </div>
+      <div class="tl-item danger">
+        <div class="tl-circle">03</div>
+        <h4>禁止项</h4>
+        <p><strong>日更100条</strong> — 在向互联网传输垃圾<br><strong>纯AI生成不review就发</strong> — 没有经过你的思考和判断<br><strong>什么商单都接</strong> — 不要为了短期收入毁掉长期信任</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-circle">04</div>
+        <h4>应该做的事</h4>
+        <p><strong>珍惜信任</strong> — 互联网上这份信任是你最珍贵的数字资产<br><strong>对自己负责</strong> — 一定要坚持执行<br><strong>断更不可怕</strong> — 那段经历本身就是素材</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"><span>✦ next layout ✦</span></div>
+
+<!-- ==================== SCHEME 5 ==================== -->
+<section class="section" id="s5" data-label="方案 05 · 杂志 Editorial">
+  <div class="left-sticky">
+    <h2>Process<br>over Result</h2>
+    <p class="sub">focus on growth, not metrics ✦</p>
+  </div>
+  <div class="right-content">
+    <div class="editorial">
+
+      <div class="quote-block">
+        <h4>过程导向</h4>
+        <p>数据焦虑的本质是结果导向——你在用一个你控制不了的东西来评判自己。把注意力拉回过程：<strong>"我这次有没有比上次进步？创作的时候有没有在心流中？"</strong>焦虑就消失了。</p>
+        <p style="margin-top:8px; font-size:13px; color:rgba(26,26,46,0.5)">做 → 观察 → 纠正 → 继续</p>
+      </div>
+
+      <div class="quote-block">
+        <h4>让它补充你的能量</h4>
+        <p>如果做内容让你越来越累，方向或表达方式可能跟你不匹配。当它变成<strong>"休息的时候特别想分享"</strong>的时候，坚持就不是问题了。</p>
+      </div>
+
+      <div class="section-label">— things to avoid</div>
+
+      <div class="ban-strip">
+        <span class="strike">日更100条</span>
+        <span class="reason">在向互联网传输垃圾</span>
+      </div>
+      <div class="ban-strip">
+        <span class="strike">纯AI生成不review就发</span>
+        <span class="reason">没有经过你的思考和判断</span>
+      </div>
+      <div class="ban-strip">
+        <span class="strike">什么商单都接</span>
+        <span class="reason">短期收入毁掉长期信任</span>
+      </div>
+
+      <div class="section-label">— things to hold onto</div>
+
+      <div class="highlight-note">
+        <strong>珍惜信任</strong> — 互联网上这份信任是你最珍贵的数字资产
+      </div>
+      <div class="highlight-note">
+        <strong>对自己负责</strong> — 不是"允许垃圾产出"，但一定要坚持执行
+      </div>
+      <div class="highlight-note">
+        <strong>断更不可怕</strong> — 那段经历本身就是素材
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div style="height:60px"></div>
+
+<!-- ==================== JS ==================== -->
+<script>
+// === SCHEME 1: Accordion ===
+document.querySelectorAll('.accordion-header').forEach(h => {
+  h.addEventListener('click', () => {
+    const item = h.parentElement;
+    item.classList.toggle('open');
+  });
+});
+
+// === SCHEME 2: Card Stack ===
+(function() {
+  const cards = document.querySelectorAll('#cardStack .stack-card');
+  const dots = document.querySelectorAll('#cardDots .dot');
+  let current = 0;
+  const total = cards.length;
+
+  function update() {
+    cards.forEach((c, i) => {
+      const pos = (i - current + total) % total;
+      c.setAttribute('data-pos', pos);
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  // Click to advance
+  document.getElementById('cardStack').addEventListener('click', () => {
+    current = (current + 1) % total;
+    update();
+  });
+
+  // Dots click
+  dots.forEach(d => {
+    d.addEventListener('click', (e) => {
+      e.stopPropagation();
+      current = parseInt(d.dataset.i);
+      update();
+    });
+  });
+
+  // Swipe support
+  let startX = 0;
+  const container = document.getElementById('cardStack');
+  container.addEventListener('pointerdown', e => { startX = e.clientX; });
+  container.addEventListener('pointerup', e => {
+    const diff = e.clientX - startX;
+    if (Math.abs(diff) > 50) {
+      current = (current + (diff < 0 ? 1 : -1) + total) % total;
+      update();
+    }
+  });
+})();
+
+// === SCHEME 4: Timeline scroll reveal ===
+(function() {
+  const items = document.querySelectorAll('.tl-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  items.forEach(item => observer.observe(item));
+})();
+</script>
+
+</body>
+</html>

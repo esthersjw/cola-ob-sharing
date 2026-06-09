@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选题 — 5种排版方案 Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,700&family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@300;400;500;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --blue: #2B7FD8;
+  --yellow: #F4D758;
+  --red: #E84A5F;
+  --bg1: #fefcf6;
+  --bg2: #faf6eb;
+  --text: #1A1A2E;
+  --font-display: 'Fraunces', serif;
+  --font-title: 'Noto Serif SC', serif;
+  --font-body: 'Noto Sans SC', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg1);
+  line-height: 1.7;
+}
+
+/* Navigation */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(254,252,246,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-bar .nav-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 14px;
+  margin-right: 16px;
+  color: var(--text);
+}
+.nav-bar a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(26,26,46,0.12);
+  transition: all 0.2s;
+}
+.nav-bar a:hover, .nav-bar a.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+/* Divider */
+.section-divider {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg2);
+  border-top: 1px solid rgba(26,26,46,0.06);
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+}
+.section-divider span {
+  font-family: var(--font-hand);
+  font-size: 28px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Section base */
+.section {
+  min-height: 100vh;
+  padding: 100px 40px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.section:nth-child(odd) { background: var(--bg1); }
+.section:nth-child(even) { background: var(--bg2); }
+
+/* ============ SCHEME 1: Three Cards + Hover Expand ============ */
+#s1 { padding-top: 120px; }
+.s1-hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.s1-hero h2 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.s1-core {
+  font-size: 18px;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+.s1-core .highlight-10x {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--red);
+  animation: pulse10x 2s ease-in-out infinite;
+}
+@keyframes pulse10x {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.s1-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  width: 100%;
+  margin-bottom: 48px;
+}
+.s1-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  position: relative;
+}
+.s1-card:nth-child(1) { border-color: var(--blue); }
+.s1-card:nth-child(2) { border-color: var(--yellow); }
+.s1-card:nth-child(3) { border-color: var(--red); }
+.s1-card h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+.s1-card .card-content {
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s;
+  overflow: hidden;
+}
+.s1-card:hover .card-content {
+  max-height: 400px;
+  opacity: 1;
+}
+.s1-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(26,26,46,0.1);
+}
+.s1-card ul { list-style: none; padding: 0; }
+.s1-card li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(26,26,46,0.05);
+  font-size: 14px;
+}
+.s1-card li:last-child { border-bottom: none; }
+.s1-card li::before {
+  content: '→ ';
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.s1-filters {
+  max-width: 640px;
+  width: 100%;
+  margin-bottom: 32px;
+}
+.s1-filters h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.s1-filter-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+.s1-filter-item .label {
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 180px;
+}
+.s1-filter-item .bar-bg {
+  flex: 1;
+  height: 8px;
+  background: rgba(26,26,46,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.s1-filter-item .bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.s1-filter-item:nth-child(1) .bar-fill { background: var(--blue); }
+.s1-filter-item:nth-child(2) .bar-fill { background: var(--yellow); }
+.s1-filter-item:nth-child(3) .bar-fill { background: var(--red); }
+.s1-filter-item:nth-child(4) .bar-fill { background: var(--blue); }
+
+.s1-maintain {
+  max-width: 640px;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+}
+.s1-maintain h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.s1-maintain li {
+  font-size: 14px;
+  padding: 6px 0;
+  list-style: disc inside;
+}
+
+/* ============ SCHEME 2: Funnel ============ */
+#s2 { padding-top: 120px; }
+.s2-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.s2-core {
+  text-align: center;
+  font-size: 16px;
+  max-width: 580px;
+  margin-bottom: 48px;
+  line-height: 1.8;
+}
+.s2-funnel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 700px;
+  width: 100%;
+}
+.s2-layer {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  padding: 20px;
+  border-radius: 8px;
+}
+.s2-layer:hover { transform: scale(1.02); }
+.s2-layer-1 {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(43,127,216,0.1), rgba(43,127,216,0.05));
+  border: 2px solid var(--blue);
+  border-radius: 12px 12px 0 0;
+}
+.s2-layer-2 {
+  width: 80%;
+  background: linear-gradient(135deg, rgba(244,215,88,0.15), rgba(244,215,88,0.05));
+  border: 2px solid var(--yellow);
+  border-top: none;
+}
+.s2-layer-3 {
+  width: 60%;
+  background: linear-gradient(135deg, rgba(232,74,95,0.1), rgba(232,74,95,0.05));
+  border: 2px solid var(--red);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+.s2-layer h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.s2-layer .s2-count {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 700;
+}
+.s2-layer-1 .s2-count { color: var(--blue); }
+.s2-layer-2 .s2-count { color: #c5a000; }
+.s2-layer-3 .s2-count { color: var(--red); }
+.s2-layer .s2-detail {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s, opacity 0.3s;
+  text-align: left;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.s2-layer.open .s2-detail {
+  max-height: 500px;
+  opacity: 1;
+}
+.s2-layer .s2-detail ul { list-style: none; padding: 0; }
+.s2-layer .s2-detail li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(26,26,46,0.05);
+}
+.s2-layer .s2-detail li::before {
+  content: '• ';
+  font-weight: 700;
+}
+
+.s2-sieve {
+  width: 70%;
+  margin: -1px auto 0;
+  padding: 20px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 4px,
+    rgba(26,26,46,0.06) 4px,
+    rgba(26,26,46,0.06) 5px
+  );
+  border: 2px dashed rgba(26,26,46,0.2);
+  border-radius: 8px;
+  text-align: center;
+}
+.s2-sieve h4 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.s2-sieve ol {
+  text-align: left;
+  font-size: 13px;
+  padding-left: 20px;
+}
+.s2-sieve li { padding: 4px 0; }
+
+.s2-maintain {
+  max-width: 500px;
+  width: 100%;
+  margin-top: 32px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(26,26,46,0.08);
+}
+.s2-maintain h4 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.s2-maintain li { font-size: 13px; padding: 4px 0; list-style: disc inside; }
+
+/* ============ SCHEME 3: Left-Right Sticky ============ */
+#s3 {
+  min-height: auto;
+  padding: 0;
+  display: block;
+}
+.s3-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 200vh;
+}
+.s3-left {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  background: var(--bg2);
+}
+.s3-left h2 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+.s3-left .s3-eq {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--red);
+}
+.s3-left .s3-subtitle {
+  font-size: 15px;
+  margin-top: 16px;
+  max-width: 300px;
+  text-align: center;
+  line-height: 1.8;
+  color: rgba(26,26,46,0.7);
+}
+.s3-right {
+  padding: 120px 48px 80px;
+}
+.s3-block {
+  margin-bottom: 48px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  border-left: 4px solid var(--blue);
+}
+.s3-block:nth-child(2) { border-left-color: var(--yellow); }
+.s3-block:nth-child(3) { border-left-color: var(--red); }
+.s3-block h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.s3-block ul { list-style: none; padding: 0; }
+.s3-block li { font-size: 14px; padding: 6px 0; }
+.s3-block li::before { content: '→ '; color: var(--blue); font-weight: 700; }
+.s3-block:nth-child(2) li::before { color: #c5a000; }
+.s3-block:nth-child(3) li::before { color: var(--red); }
+
+.s3-filters {
+  margin-bottom: 48px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(26,26,46,0.08);
+}
+.s3-filters h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.s3-filter-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.s3-filter-row:hover { background: rgba(43,127,216,0.05); }
+.s3-filter-row .text { font-size: 13px; flex: 1; }
+.s3-filter-row .score-bar {
+  width: 80px;
+  height: 6px;
+  background: rgba(26,26,46,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.s3-filter-row:hover .score-bar { opacity: 1; }
+.s3-filter-row .score-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 3px;
+  width: 75%;
+}
+
+.s3-maintain {
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(26,26,46,0.08);
+}
+.s3-maintain h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.s3-maintain li { font-size: 14px; padding: 6px 0; list-style: disc inside; }
+
+/* ============ SCHEME 4: Tabs + Tag Cloud ============ */
+#s4 { padding-top: 120px; }
+.s4-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.s4-core {
+  text-align: center;
+  font-size: 16px;
+  max-width: 580px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+.s4-tabs-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.s4-tab-btn {
+  padding: 10px 24px;
+  border: 2px solid rgba(26,26,46,0.12);
+  border-radius: 24px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: var(--text);
+}
+.s4-tab-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.s4-tab-btn:nth-child(2).active { background: var(--yellow); border-color: var(--yellow); color: var(--text); }
+.s4-tab-btn:nth-child(3).active { background: var(--red); border-color: var(--red); color: #fff; }
+
+.s4-tabs-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 260px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.s4-tab-panel {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s;
+}
+.s4-tab-panel.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+.s4-tab-panel.exit-left {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+.s4-tab-panel h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.s4-tab-panel ul { list-style: none; padding: 0; }
+.s4-tab-panel li { font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(26,26,46,0.05); }
+.s4-tab-panel li:last-child { border-bottom: none; }
+
+.s4-tags {
+  max-width: 600px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+.s4-tags h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.s4-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.s4-tag {
+  padding: 8px 16px;
+  border: 1.5px solid rgba(26,26,46,0.15);
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+.s4-tag:hover { border-color: var(--blue); }
+.s4-tag.selected {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.s4-score {
+  text-align: center;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  max-width: 300px;
+  width: 100%;
+}
+.s4-score .score-number {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.s4-score .score-label {
+  font-size: 14px;
+  color: rgba(26,26,46,0.6);
+  margin-top: 4px;
+}
+
+.s4-maintain {
+  max-width: 600px;
+  width: 100%;
+  margin-top: 32px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+}
+.s4-maintain h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.s4-maintain li { font-size: 13px; padding: 4px 0; list-style: disc inside; }
+
+/* ============ SCHEME 5: Timeline ============ */
+#s5 { padding-top: 120px; }
+.s5-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.s5-core {
+  text-align: center;
+  font-size: 16px;
+  max-width: 580px;
+  margin-bottom: 48px;
+  line-height: 1.8;
+}
+.s5-timeline {
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+  padding-left: 40px;
+}
+.s5-timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-left: 2px dashed rgba(26,26,46,0.15);
+}
+.s5-node {
+  position: relative;
+  margin-bottom: 48px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(26,26,46,0.08);
+  opacity: 0.4;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.s5-node.lit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.s5-node::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 28px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(26,26,46,0.15);
+  border: 3px solid var(--bg1);
+  transition: background 0.4s;
+}
+.s5-node.lit::before {
+  background: var(--blue);
+  box-shadow: 0 0 0 4px rgba(43,127,216,0.2);
+}
+.s5-node:nth-child(2).lit::before { background: var(--yellow); box-shadow: 0 0 0 4px rgba(244,215,88,0.3); }
+.s5-node:nth-child(3).lit::before { background: var(--red); box-shadow: 0 0 0 4px rgba(232,74,95,0.2); }
+.s5-node:nth-child(4).lit::before { background: var(--blue); box-shadow: 0 0 0 4px rgba(43,127,216,0.2); }
+.s5-node h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.s5-node ul { list-style: none; padding: 0; }
+.s5-node li { font-size: 14px; padding: 6px 0; }
+
+.s5-checklist {
+  max-width: 600px;
+  width: 100%;
+  padding-left: 40px;
+  margin-top: 8px;
+}
+.s5-checklist h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.s5-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(26,26,46,0.05);
+  cursor: pointer;
+  user-select: none;
+}
+.s5-check-item:last-child { border-bottom: none; }
+.s5-checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(26,26,46,0.2);
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  margin-top: 2px;
+}
+.s5-check-item.checked .s5-checkbox {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.s5-checkbox::after {
+  content: '✓';
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.s5-check-item.checked .s5-checkbox::after { opacity: 1; }
+.s5-check-item .check-text {
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.s5-check-item.checked .check-text {
+  color: rgba(26,26,46,0.5);
+  text-decoration: line-through;
+}
+
+.s5-maintain {
+  max-width: 600px;
+  width: 100%;
+  padding-left: 40px;
+  margin-top: 40px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  padding-right: 24px;
+  background: #fff;
+  border-radius: 12px;
+}
+.s5-maintain h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 16px;
+  margin-bottom: 8px;
+  padding-left: 24px;
+}
+.s5-maintain li { font-size: 13px; padding: 4px 0; list-style: disc inside; padding-left: 24px; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav-bar">
+  <span class="nav-title">选题 Playground</span>
+  <a href="#s1">方案1 卡片</a>
+  <a href="#s2">方案2 漏斗</a>
+  <a href="#s3">方案3 Sticky</a>
+  <a href="#s4">方案4 Tab</a>
+  <a href="#s5">方案5 时间线</a>
+</nav>
+
+<!-- ==================== SCHEME 1 ==================== -->
+<section class="section" id="s1">
+  <div class="s1-hero">
+    <h2>选题</h2>
+    <p class="s1-core">
+      同样的创作能力，选题选对了数据可以差 <span class="highlight-10x">10倍</span>。<br>
+      一个好选题自带流量；一个差选题再好的内容也救不了。
+    </p>
+  </div>
+
+  <div class="s1-cards">
+    <div class="s1-card">
+      <h3>从自己出发</h3>
+      <div class="card-content">
+        <ul>
+          <li>你的认知体系里有哪些核心观点？（我有 27 条）</li>
+          <li>你最近在想什么、在经历什么？</li>
+          <li>你跟朋友聊天时聊得最激动的话题？</li>
+          <li>看到什么内容忍不住想评论/反驳？</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s1-card">
+      <h3>从外部出发</h3>
+      <div class="card-content">
+        <ul>
+          <li>目标用户在搜索什么？（看评论区、搜索下拉词）</li>
+          <li>同赛道做得好的人在发什么？（看趋势不是抄）</li>
+          <li>热点事件跟你的领域有没有交叉？</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s1-card">
+      <h3>从数据出发</h3>
+      <div class="card-content">
+        <ul>
+          <li>过去哪些内容数据最好？共性是什么？</li>
+          <li>哪些做得费力但数据差？→ 可能要放弃</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="s1-filters">
+    <h3>筛选标准</h3>
+    <div class="s1-filter-item">
+      <span class="label">1. 池子够不够大</span>
+      <div class="bar-bg"><div class="bar-fill" data-width="85%"></div></div>
+    </div>
+    <div class="s1-filter-item">
+      <span class="label">2. 切入点够不够独特</span>
+      <div class="bar-bg"><div class="bar-fill" data-width="70%"></div></div>
+    </div>
+    <div class="s1-filter-item">
+      <span class="label">3. 你有没有真实体感</span>
+      <div class="bar-bg"><div class="bar-fill" data-width="90%"></div></div>
+    </div>
+    <div class="s1-filter-item">
+      <span class="label">4. 发之前有没有"挺不错"的感觉</span>
+      <div class="bar-bg"><div class="bar-fill" data-width="60%"></div></div>
+    </div>
+  </div>
+
+  <div class="s1-maintain">
+    <h3>选题库维护</h3>
+    <ul>
+      <li>平时随手扔进素材库，不是用的时候才想</li>
+      <li>定期翻素材库挑有感觉的，跟当下状态结合</li>
+      <li>同一条观点可以从不同角度讲很多次</li>
+      <li>选题库是活的，不是静态清单</li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"><span>— 方案 2 —</span></div>
+
+<!-- ==================== SCHEME 2 ==================== -->
+<section class="section" id="s2">
+  <h2 class="s2-title">选题</h2>
+  <p class="s2-core">
+    同样的创作能力，选题选对了数据可以差10倍。一个好选题自带流量；一个差选题再好的内容也救不了。
+  </p>
+
+  <div class="s2-funnel">
+    <div class="s2-layer s2-layer-1" onclick="this.classList.toggle('open')">
+      <h3>灵感池</h3>
+      <div class="s2-count" data-target="27">0</div>
+      <p style="font-size:12px;color:rgba(26,26,46,0.5)">点击展开</p>
+      <div class="s2-detail">
+        <p style="font-weight:700;margin-bottom:4px;">从自己出发：</p>
+        <ul>
+          <li>你的认知体系里有哪些核心观点？（我有 27 条）</li>
+          <li>你最近在想什么、在经历什么？</li>
+          <li>你跟朋友聊天时聊得最激动的话题？</li>
+          <li>看到什么内容忍不住想评论/反驳？</li>
+        </ul>
+        <p style="font-weight:700;margin:8px 0 4px;">从外部出发：</p>
+        <ul>
+          <li>目标用户在搜索什么？（看评论区、搜索下拉词）</li>
+          <li>同赛道做得好的人在发什么？（看趋势不是抄）</li>
+          <li>热点事件跟你的领域有没有交叉？</li>
+        </ul>
+        <p style="font-weight:700;margin:8px 0 4px;">从数据出发：</p>
+        <ul>
+          <li>过去哪些内容数据最好？共性是什么？</li>
+          <li>哪些做得费力但数据差？→ 可能要放弃</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="s2-sieve">
+      <h4>⏣ 筛选标准</h4>
+      <ol>
+        <li>池子够不够大 — 多少人关心这个话题？</li>
+        <li>切入点够不够独特 — 你跟别人角度有什么不同？</li>
+        <li>你有没有真实体感 — 真的经历过/思考过，还是硬凑的？</li>
+        <li>发之前有没有"这个挺不错"的感觉 — 相信直觉</li>
+      </ol>
+    </div>
+
+    <div class="s2-layer s2-layer-2" onclick="this.classList.toggle('open')">
+      <h3>筛选后</h3>
+      <div class="s2-count" data-target="8">0</div>
+      <p style="font-size:12px;color:rgba(26,26,46,0.5)">点击展开</p>
+      <div class="s2-detail">
+        <p>通过4项筛选标准的候选选题，值得花时间创作。</p>
+      </div>
+    </div>
+
+    <div class="s2-layer s2-layer-3" onclick="this.classList.toggle('open')">
+      <h3>最终选题</h3>
+      <div class="s2-count" data-target="1">0</div>
+      <p style="font-size:12px;color:rgba(26,26,46,0.5)">点击展开</p>
+      <div class="s2-detail">
+        <p>当下最有感觉、时机最对的那一个。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="s2-maintain">
+    <h4>选题库维护</h4>
+    <ul>
+      <li>平时随手扔进素材库，不是用的时候才想</li>
+      <li>定期翻素材库挑有感觉的，跟当下状态结合</li>
+      <li>同一条观点可以从不同角度讲很多次</li>
+      <li>选题库是活的，不是静态清单</li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"><span>— 方案 3 —</span></div>
+
+<!-- ==================== SCHEME 3 ==================== -->
+<section id="s3">
+  <div class="s3-wrapper">
+    <div class="s3-left">
+      <h2>选题</h2>
+      <div class="s3-eq">= 70% 的重要性</div>
+      <p class="s3-subtitle">同样的创作能力，选题选对了数据可以差10倍。一个好选题自带流量；一个差选题再好的内容也救不了。</p>
+    </div>
+    <div class="s3-right">
+      <div class="s3-block">
+        <h3>从自己出发</h3>
+        <ul>
+          <li>你的认知体系里有哪些核心观点？（我有 27 条）</li>
+          <li>你最近在想什么、在经历什么？</li>
+          <li>你跟朋友聊天时聊得最激动的话题？</li>
+          <li>看到什么内容忍不住想评论/反驳？</li>
+        </ul>
+      </div>
+      <div class="s3-block">
+        <h3>从外部出发</h3>
+        <ul>
+          <li>目标用户在搜索什么？（看评论区、搜索下拉词）</li>
+          <li>同赛道做得好的人在发什么？（看趋势不是抄）</li>
+          <li>热点事件跟你的领域有没有交叉？</li>
+        </ul>
+      </div>
+      <div class="s3-block">
+        <h3>从数据出发</h3>
+        <ul>
+          <li>过去哪些内容数据最好？共性是什么？</li>
+          <li>哪些做得费力但数据差？→ 可能要放弃</li>
+        </ul>
+      </div>
+
+      <div class="s3-filters">
+        <h3>筛选标准</h3>
+        <div class="s3-filter-row">
+          <span class="text">1. 池子够不够大 — 多少人关心这个话题？</span>
+          <div class="score-bar"><div class="score-fill" style="width:85%"></div></div>
+        </div>
+        <div class="s3-filter-row">
+          <span class="text">2. 切入点够不够独特 — 你跟别人角度有什么不同？</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+        </div>
+        <div class="s3-filter-row">
+          <span class="text">3. 你有没有真实体感 — 真的经历过/思考过，还是硬凑的？</span>
+          <div class="score-bar"><div class="score-fill" style="width:90%"></div></div>
+        </div>
+        <div class="s3-filter-row">
+          <span class="text">4. 发之前有没有"这个挺不错"的感觉 — 相信直觉</span>
+          <div class="score-bar"><div class="score-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+
+      <div class="s3-maintain">
+        <h3>选题库维护</h3>
+        <ul>
+          <li>平时随手扔进素材库，不是用的时候才想</li>
+          <li>定期翻素材库挑有感觉的，跟当下状态结合</li>
+          <li>同一条观点可以从不同角度讲很多次</li>
+          <li>选题库是活的，不是静态清单</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>— 方案 4 —</span></div>
+
+<!-- ==================== SCHEME 4 ==================== -->
+<section class="section" id="s4">
+  <h2 class="s4-title">选题</h2>
+  <p class="s4-core">
+    同样的创作能力，选题选对了数据可以差10倍。一个好选题自带流量；一个差选题再好的内容也救不了。
+  </p>
+
+  <div class="s4-tabs-nav">
+    <button class="s4-tab-btn active" data-tab="0">从自己出发</button>
+    <button class="s4-tab-btn" data-tab="1">从外部出发</button>
+    <button class="s4-tab-btn" data-tab="2">从数据出发</button>
+  </div>
+
+  <div class="s4-tabs-container">
+    <div class="s4-tab-panel active" data-panel="0">
+      <h3>从自己出发</h3>
+      <ul>
+        <li>你的认知体系里有哪些核心观点？（我有 27 条）</li>
+        <li>你最近在想什么、在经历什么？</li>
+        <li>你跟朋友聊天时聊得最激动的话题？</li>
+        <li>看到什么内容忍不住想评论/反驳？</li>
+      </ul>
+    </div>
+    <div class="s4-tab-panel" data-panel="1">
+      <h3>从外部出发</h3>
+      <ul>
+        <li>目标用户在搜索什么？（看评论区、搜索下拉词）</li>
+        <li>同赛道做得好的人在发什么？（看趋势不是抄）</li>
+        <li>热点事件跟你的领域有没有交叉？</li>
+      </ul>
+    </div>
+    <div class="s4-tab-panel" data-panel="2">
+      <h3>从数据出发</h3>
+      <ul>
+        <li>过去哪些内容数据最好？共性是什么？</li>
+        <li>哪些做得费力但数据差？→ 可能要放弃</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="s4-tags">
+    <h3>筛选标准（点击标记"我符合"）</h3>
+    <div class="s4-tag-cloud">
+      <span class="s4-tag" data-idx="0">池子够大</span>
+      <span class="s4-tag" data-idx="1">切入点独特</span>
+      <span class="s4-tag" data-idx="2">有真实体感</span>
+      <span class="s4-tag" data-idx="3">直觉说"不错"</span>
+    </div>
+  </div>
+
+  <div class="s4-score">
+    <div class="score-number">0<span style="font-size:24px">/4</span></div>
+    <div class="score-label">你的选题得分</div>
+  </div>
+
+  <div class="s4-maintain">
+    <h3>选题库维护</h3>
+    <ul>
+      <li>平时随手扔进素材库，不是用的时候才想</li>
+      <li>定期翻素材库挑有感觉的，跟当下状态结合</li>
+      <li>同一条观点可以从不同角度讲很多次</li>
+      <li>选题库是活的，不是静态清单</li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"><span>— 方案 5 —</span></div>
+
+<!-- ==================== SCHEME 5 ==================== -->
+<section class="section" id="s5">
+  <h2 class="s5-title">选题</h2>
+  <p class="s5-core">
+    同样的创作能力，选题选对了数据可以差10倍。一个好选题自带流量；一个差选题再好的内容也救不了。
+  </p>
+
+  <div class="s5-timeline">
+    <div class="s5-node" data-step="1">
+      <h3>发现灵感</h3>
+      <ul>
+        <li>→ 你的认知体系里有哪些核心观点？（我有 27 条）</li>
+        <li>→ 你最近在想什么、在经历什么？</li>
+        <li>→ 你跟朋友聊天时聊得最激动的话题？</li>
+        <li>→ 看到什么内容忍不住想评论/反驳？</li>
+      </ul>
+    </div>
+    <div class="s5-node" data-step="2">
+      <h3>收集素材</h3>
+      <ul>
+        <li>→ 目标用户在搜索什么？（看评论区、搜索下拉词）</li>
+        <li>→ 同赛道做得好的人在发什么？（看趋势不是抄）</li>
+        <li>→ 热点事件跟你的领域有没有交叉？</li>
+        <li>→ 过去哪些内容数据最好？共性是什么？</li>
+        <li>→ 哪些做得费力但数据差？→ 可能要放弃</li>
+      </ul>
+    </div>
+    <div class="s5-node" data-step="3">
+      <h3>筛选确认</h3>
+      <div class="s5-checklist">
+        <div class="s5-check-item" onclick="this.classList.toggle('checked');updateS5Count()">
+          <div class="s5-checkbox"></div>
+          <span class="check-text">池子够不够大 — 多少人关心这个话题？</span>
+        </div>
+        <div class="s5-check-item" onclick="this.classList.toggle('checked');updateS5Count()">
+          <div class="s5-checkbox"></div>
+          <span class="check-text">切入点够不够独特 — 你跟别人角度有什么不同？</span>
+        </div>
+        <div class="s5-check-item" onclick="this.classList.toggle('checked');updateS5Count()">
+          <div class="s5-checkbox"></div>
+          <span class="check-text">你有没有真实体感 — 真的经历过/思考过，还是硬凑的？</span>
+        </div>
+        <div class="s5-check-item" onclick="this.classList.toggle('checked');updateS5Count()">
+          <div class="s5-checkbox"></div>
+          <span class="check-text">发之前有没有"这个挺不错"的感觉 — 相信直觉</span>
+        </div>
+      </div>
+    </div>
+    <div class="s5-node" data-step="4">
+      <h3>持续维护</h3>
+      <ul>
+        <li>→ 平时随手扔进素材库，不是用的时候才想</li>
+        <li>→ 定期翻素材库挑有感觉的，跟当下状态结合</li>
+        <li>→ 同一条观点可以从不同角度讲很多次</li>
+        <li>→ 选题库是活的，不是静态清单</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div style="height:80px;background:var(--bg2);display:flex;align-items:center;justify-content:center;">
+  <span style="font-family:var(--font-hand);font-size:18px;color:rgba(26,26,46,0.4);">— end of playground —</span>
+</div>
+
+<script>
+// === NAV HIGHLIGHT ===
+const navLinks = document.querySelectorAll('.nav-bar a');
+const sections = ['s1','s2','s3','s4','s5'];
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// === SCHEME 1: Bar animation on scroll ===
+const s1Observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const s1Filters = document.querySelector('.s1-filters');
+if (s1Filters) s1Observer.observe(s1Filters);
+
+// === SCHEME 2: Count animation ===
+function animateCount(el, target, duration = 1200) {
+  let start = 0;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    el.textContent = Math.floor(progress * target);
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(step);
+}
+const s2Observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.s2-count').forEach(c => {
+        const target = parseInt(c.dataset.target);
+        if (!c.dataset.animated) {
+          c.dataset.animated = '1';
+          animateCount(c, target);
+        }
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const s2Funnel = document.querySelector('.s2-funnel');
+if (s2Funnel) s2Observer.observe(s2Funnel);
+
+// === SCHEME 4: Tabs ===
+const tabBtns = document.querySelectorAll('.s4-tab-btn');
+const tabPanels = document.querySelectorAll('.s4-tab-panel');
+let currentTab = 0;
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = parseInt(btn.dataset.tab);
+    if (idx === currentTab) return;
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // exit current
+    tabPanels[currentTab].classList.remove('active');
+    tabPanels[currentTab].classList.add('exit-left');
+    // enter new
+    tabPanels[idx].classList.remove('exit-left');
+    setTimeout(() => tabPanels[idx].classList.add('active'), 50);
+    setTimeout(() => tabPanels[currentTab].classList.remove('exit-left'), 500);
+    currentTab = idx;
+  });
+});
+
+// === SCHEME 4: Tags ===
+const tags = document.querySelectorAll('.s4-tag');
+const scoreEl = document.querySelector('.s4-score .score-number');
+tags.forEach(tag => {
+  tag.addEventListener('click', () => {
+    tag.classList.toggle('selected');
+    const count = document.querySelectorAll('.s4-tag.selected').length;
+    scoreEl.innerHTML = count + '<span style="font-size:24px">/4</span>';
+    // color change
+    if (count <= 1) scoreEl.style.color = 'var(--red)';
+    else if (count <= 2) scoreEl.style.color = '#c5a000';
+    else scoreEl.style.color = 'var(--blue)';
+  });
+});
+
+// === SCHEME 5: Scroll-triggered timeline ===
+const s5Nodes = document.querySelectorAll('.s5-node');
+const s5Observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('lit');
+    }
+  });
+}, { threshold: 0.3 });
+s5Nodes.forEach(n => s5Observer.observe(n));
+
+function updateS5Count() {
+  // visual feedback only
+}
+</script>
+</body>
+</html>

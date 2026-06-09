@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「我是谁」排版方案对比 — Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400;1,700&family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@300;400;500;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+::selection { background: #F4D758; color: #1a1a1a; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
+  background: #fefcf6;
+  color: #1A1A2E;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: rgba(254,252,246,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+  padding: 12px 32px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.nav a {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: #4A4A5A;
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.nav a:hover, .nav a.active {
+  background: #2B7FD8;
+  color: #fefcf6;
+}
+
+/* ===== DIVIDER ===== */
+.section-divider {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #faf6eb;
+  border-top: 1px solid rgba(26,26,46,0.06);
+  border-bottom: 1px solid rgba(26,26,46,0.06);
+}
+.section-divider span {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #4A4A5A;
+  letter-spacing: 0.05em;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  width: 60px;
+  height: 2px;
+  background: #F4D758;
+}
+
+/* ===== SECTION BASE ===== */
+.scheme-section {
+  min-height: 100vh;
+  padding: clamp(80px, 10vh, 120px) clamp(24px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ================================================================
+   方案 1: 时间线动画
+   ================================================================ */
+#s1 { padding-top: 100px; }
+.s1-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  margin-bottom: 32px;
+  color: #1A1A2E;
+}
+.s1-quote {
+  font-size: 1.05rem;
+  color: #4A4A5A;
+  max-width: 680px;
+  margin-bottom: 48px;
+  border-left: 3px solid #2B7FD8;
+  padding-left: 20px;
+  min-height: 3.2em;
+}
+.s1-quote .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #2B7FD8;
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+/* Progress bar */
+.s1-progress-wrap {
+  margin-bottom: 40px;
+}
+.s1-progress-label {
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  color: #4A4A5A;
+  margin-bottom: 8px;
+}
+.s1-progress-bar {
+  width: 100%;
+  max-width: 500px;
+  height: 28px;
+  background: #faf6eb;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(43,127,216,0.15);
+}
+.s1-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2B7FD8 0%, #2B7FD8 60%, #F4D758 100%);
+  border-radius: 14px;
+  transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+}
+.s1-progress-fill span {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #fefcf6;
+  white-space: nowrap;
+}
+
+/* Horizontal timeline */
+.s1-timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+  margin-top: 24px;
+  padding-top: 40px;
+}
+.s1-timeline::before {
+  content: '';
+  position: absolute;
+  top: 58px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #F4D758;
+}
+.s1-timeline-node {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+}
+.s1-timeline-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2B7FD8;
+  margin: 0 auto 16px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.s1-timeline-node:hover .s1-timeline-dot {
+  transform: scale(1.5);
+  box-shadow: 0 0 0 6px rgba(43,127,216,0.15);
+}
+.s1-timeline-year {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: #1A1A2E;
+  margin-bottom: 4px;
+}
+.s1-timeline-text {
+  font-size: 0.85rem;
+  color: #4A4A5A;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s;
+}
+.s1-timeline-node:hover .s1-timeline-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Series badges */
+.s1-series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+.s1-series span {
+  font-size: 0.82rem;
+  padding: 4px 14px;
+  background: #faf6eb;
+  border: 1px solid rgba(43,127,216,0.2);
+  border-radius: 20px;
+  color: #4A4A5A;
+  transition: all 0.2s;
+}
+.s1-series span:hover {
+  background: #2B7FD8;
+  color: #fefcf6;
+  border-color: #2B7FD8;
+}
+
+/* ================================================================
+   方案 2: 卡片翻转
+   ================================================================ */
+#s2 { background: #faf6eb; }
+.s2-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #1A1A2E 0%, #2B7FD8 50%, #1A1A2E 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: s2-gradient 4s ease-in-out infinite;
+}
+@keyframes s2-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Flip cards */
+.s2-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+  perspective: 1200px;
+}
+.s2-card {
+  height: 220px;
+  position: relative;
+  cursor: pointer;
+}
+.s2-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.s2-card:hover .s2-card-inner {
+  transform: rotateY(180deg);
+}
+.s2-card-front, .s2-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+.s2-card-front {
+  background: #fefcf6;
+  border: 2px solid rgba(43,127,216,0.15);
+}
+.s2-card-front h3 {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: #2B7FD8;
+}
+.s2-card-front .s2-card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+.s2-card-back {
+  background: #2B7FD8;
+  color: #fefcf6;
+  transform: rotateY(180deg);
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Badge cloud */
+.s2-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.s2-badges .badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.s2-badges .badge--blue { background: rgba(43,127,216,0.1); color: #2B7FD8; border: 1px solid rgba(43,127,216,0.2); }
+.s2-badges .badge--yellow { background: rgba(244,215,88,0.2); color: #8B7B00; border: 1px solid rgba(244,215,88,0.4); }
+.s2-badges .badge--red { background: rgba(232,74,95,0.08); color: #E84A5F; border: 1px solid rgba(232,74,95,0.2); }
+
+/* Quote */
+.s2-quote {
+  font-size: 0.95rem;
+  color: #4A4A5A;
+  max-width: 680px;
+  line-height: 1.8;
+  padding: 20px 24px;
+  background: #fefcf6;
+  border-radius: 8px;
+  border-left: 4px solid #F4D758;
+}
+
+/* ================================================================
+   方案 3: Tab切换
+   ================================================================ */
+#s3 { }
+.s3-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 7vw, 5rem);
+  margin-bottom: 16px;
+  color: #1A1A2E;
+  text-shadow: 4px 4px 0 rgba(43,127,216,0.08);
+  letter-spacing: -0.02em;
+}
+.s3-quote {
+  font-size: 1rem;
+  color: #4A4A5A;
+  max-width: 700px;
+  margin-bottom: 48px;
+  padding: 16px 20px;
+  border-left: 4px solid #2B7FD8;
+  background: rgba(43,127,216,0.03);
+  border-radius: 0 6px 6px 0;
+  transition: border-color 0.3s;
+}
+.s3-quote:hover {
+  border-left-color: #F4D758;
+}
+
+/* Tabs */
+.s3-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid rgba(26,26,46,0.08);
+  margin-bottom: 0;
+}
+.s3-tab {
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #4A4A5A;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  user-select: none;
+}
+.s3-tab.active {
+  color: #2B7FD8;
+  border-bottom-color: #2B7FD8;
+}
+.s3-tab:hover:not(.active) {
+  color: #1A1A2E;
+}
+
+.s3-content-wrap {
+  overflow: hidden;
+  position: relative;
+  min-height: 200px;
+}
+.s3-content-panel {
+  padding: 32px 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+.s3-content-panel.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+  position: relative;
+}
+.s3-content-panel ul {
+  list-style: none;
+  padding: 0;
+}
+.s3-content-panel li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(26,26,46,0.05);
+  font-size: 0.95rem;
+  color: #4A4A5A;
+}
+.s3-content-panel li::before {
+  content: '→';
+  margin-right: 10px;
+  color: #F4D758;
+}
+.s3-career-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(26,26,46,0.05);
+}
+.s3-career-year {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #2B7FD8;
+  min-width: 70px;
+}
+.s3-career-desc {
+  font-size: 0.95rem;
+  color: #4A4A5A;
+}
+
+/* ================================================================
+   方案 4: 手风琴展开
+   ================================================================ */
+#s4 { background: #fefcf6; }
+.s4-wrap {
+  max-width: 700px;
+}
+.s4-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 48px;
+  color: #1A1A2E;
+  letter-spacing: 0.02em;
+}
+.s4-subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: #4A4A5A;
+  margin-top: 8px;
+  display: block;
+}
+
+/* Accordion */
+.s4-accordion {
+  border-top: 1px solid rgba(26,26,46,0.08);
+}
+.s4-accordion-item {
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+}
+.s4-accordion-header {
+  padding: 20px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+.s4-accordion-header h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #1A1A2E;
+  position: relative;
+}
+.s4-accordion-header h3::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #E84A5F;
+  transition: width 0.3s;
+}
+.s4-accordion-header:hover h3::after {
+  width: 100%;
+}
+.s4-accordion-icon {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  transition: transform 0.3s;
+}
+.s4-accordion-icon::before,
+.s4-accordion-icon::after {
+  content: '';
+  position: absolute;
+  background: #4A4A5A;
+  transition: transform 0.3s;
+}
+.s4-accordion-icon::before {
+  width: 14px;
+  height: 2px;
+  top: 11px;
+  left: 5px;
+}
+.s4-accordion-icon::after {
+  width: 2px;
+  height: 14px;
+  top: 5px;
+  left: 11px;
+}
+.s4-accordion-item.open .s4-accordion-icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.s4-accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.s4-accordion-item.open .s4-accordion-body {
+  max-height: 400px;
+}
+.s4-accordion-body-inner {
+  padding: 0 0 24px 0;
+  font-size: 0.92rem;
+  color: #4A4A5A;
+  line-height: 1.8;
+}
+.s4-accordion-body-inner p {
+  margin-bottom: 8px;
+}
+
+/* Identity trio */
+.s4-identity {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.s4-identity span {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #2B7FD8;
+  position: relative;
+  cursor: default;
+}
+.s4-identity span::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #F4D758;
+  transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.s4-identity span:hover::after {
+  width: 100%;
+}
+
+/* ================================================================
+   方案 5: 滚动视差
+   ================================================================ */
+#s5-wrapper {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.s5-sticky-title {
+  position: sticky;
+  top: 80px;
+  z-index: 2;
+  padding: 40px clamp(24px, 5vw, 80px) 0;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.s5-sticky-title h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  color: #1A1A2E;
+}
+.s5-content {
+  position: relative;
+  z-index: 3;
+  padding: 60px clamp(24px, 5vw, 80px);
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.s5-quote {
+  font-size: 1rem;
+  color: #4A4A5A;
+  max-width: 640px;
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.s5-quote.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Big deco numbers */
+.s5-career {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+.s5-career-item {
+  position: relative;
+  padding-left: 140px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+}
+.s5-career-year {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: #2B7FD8;
+  opacity: 0.12;
+  font-weight: 700;
+  line-height: 1;
+}
+.s5-career-text {
+  font-size: 0.95rem;
+  color: #4A4A5A;
+}
+.s5-career-text strong {
+  color: #1A1A2E;
+}
+
+/* SVG growth curve */
+.s5-svg-wrap {
+  margin-top: 32px;
+  max-width: 500px;
+}
+.s5-svg-wrap svg {
+  width: 100%;
+  height: auto;
+}
+.s5-curve {
+  fill: none;
+  stroke: #2B7FD8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  transition: stroke-dashoffset 2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.s5-curve.animated {
+  stroke-dashoffset: 0;
+}
+.s5-svg-labels {
+  display: flex;
+  justify-content: space-between;
+  max-width: 500px;
+  margin-top: 8px;
+}
+.s5-svg-labels span {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: #4A4A5A;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .s2-cards { grid-template-columns: 1fr; }
+  .s1-timeline { flex-direction: column; gap: 24px; padding-top: 0; }
+  .s1-timeline::before { display: none; }
+  .s5-career-item { padding-left: 100px; }
+  .s5-career-year { font-size: 2.8rem; }
+  .s4-identity { gap: 20px; }
+}
+@media (max-width: 600px) {
+  .nav { gap: 8px; padding: 10px 16px; flex-wrap: wrap; }
+  .nav a { font-size: 0.9rem; padding: 3px 8px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#s1">方案 1</a>
+  <a href="#s2">方案 2</a>
+  <a href="#s3">方案 3</a>
+  <a href="#s4">方案 4</a>
+  <a href="#s5-wrapper">方案 5</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     方案 1 — 时间线动画
+     ═══════════════════════════════════════════ -->
+<div class="section-divider"><span>— 方案 1 · 时间线动画 —</span></div>
+
+<section class="scheme-section" id="s1">
+  <h2 class="s1-title">ESTHER不二</h2>
+  <div class="s1-quote" id="s1-typewriter"><span class="cursor"></span></div>
+
+  <div class="s1-progress-wrap">
+    <div class="s1-progress-label">账号成长</div>
+    <div class="s1-progress-bar">
+      <div class="s1-progress-fill" id="s1-progress"><span>2.6万粉</span></div>
+    </div>
+  </div>
+
+  <div class="s1-series">
+    <span>日常分享</span>
+    <span>AI时代认真工作</span>
+    <span>建筑转AI</span>
+    <span>她在AI时代</span>
+    <span>AI时代的真问题</span>
+  </div>
+
+  <div class="s1-timeline">
+    <div class="s1-timeline-node">
+      <div class="s1-timeline-dot"></div>
+      <div class="s1-timeline-year">2023</div>
+      <div class="s1-timeline-text">Fabrie 达人运营</div>
+    </div>
+    <div class="s1-timeline-node">
+      <div class="s1-timeline-dot"></div>
+      <div class="s1-timeline-year">2025</div>
+      <div class="s1-timeline-text">虚实传媒 运营主管</div>
+    </div>
+    <div class="s1-timeline-node">
+      <div class="s1-timeline-dot"></div>
+      <div class="s1-timeline-year">2026</div>
+      <div class="s1-timeline-text">ListenHub & ColaOS 运营</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     方案 2 — 卡片翻转
+     ═══════════════════════════════════════════ -->
+<div class="section-divider"><span>— 方案 2 · 卡片翻转 —</span></div>
+
+<section class="scheme-section" id="s2">
+  <h2 class="s2-title">ESTHER不二</h2>
+
+  <div class="s2-cards">
+    <div class="s2-card">
+      <div class="s2-card-inner">
+        <div class="s2-card-front">
+          <div class="s2-card-icon">🎨</div>
+          <h3>创作者</h3>
+        </div>
+        <div class="s2-card-back">
+          <p>同一个账号，建筑设计做到 1.2 万粉<br>断更 → 转型 AI 赛道 → 2.6 万粉<br>五个系列持续输出</p>
+        </div>
+      </div>
+    </div>
+    <div class="s2-card">
+      <div class="s2-card-inner">
+        <div class="s2-card-front">
+          <div class="s2-card-icon">📋</div>
+          <h3>MCN运营</h3>
+        </div>
+        <div class="s2-card-back">
+          <p>2023 Fabrie 达人运营<br>2025 虚实传媒 运营主管<br>管理达人矩阵与内容策略</p>
+        </div>
+      </div>
+    </div>
+    <div class="s2-card">
+      <div class="s2-card-inner">
+        <div class="s2-card-front">
+          <div class="s2-card-icon">💼</div>
+          <h3>品牌方</h3>
+        </div>
+        <div class="s2-card-back">
+          <p>2026 ListenHub & ColaOS 运营<br>产品冷启动到增长<br>站在品牌方视角理解合作</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s2-badges">
+    <span class="badge badge--blue">建筑设计 → AI</span>
+    <span class="badge badge--yellow">1.2万 → 2.6万粉</span>
+    <span class="badge badge--red">断更转型</span>
+    <span class="badge badge--blue">日常分享</span>
+    <span class="badge badge--blue">AI时代认真工作</span>
+    <span class="badge badge--yellow">建筑转AI</span>
+    <span class="badge badge--red">她在AI时代</span>
+    <span class="badge badge--blue">AI时代的真问题</span>
+  </div>
+
+  <div class="s2-quote">
+    今天的视角比较特殊——我同时坐过<strong>创作者</strong>、<strong>MCN运营</strong>、<strong>品牌方</strong>三把椅子，所以今天讲的不是理论，是我在桌子两边都验证过的东西。
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     方案 3 — Tab切换
+     ═══════════════════════════════════════════ -->
+<div class="section-divider"><span>— 方案 3 · Tab切换 —</span></div>
+
+<section class="scheme-section" id="s3">
+  <h2 class="s3-title">ESTHER不二</h2>
+  <div class="s3-quote">
+    今天的视角比较特殊——我同时坐过<strong>创作者</strong>、<strong>MCN运营</strong>、<strong>品牌方</strong>三把椅子，所以今天讲的不是理论，是我在桌子两边都验证过的东西。
+  </div>
+
+  <div class="s3-tabs">
+    <div class="s3-tab active" data-tab="growth">账号成长历程</div>
+    <div class="s3-tab" data-tab="career">职业背景</div>
+  </div>
+  <div class="s3-content-wrap">
+    <div class="s3-content-panel active" id="panel-growth">
+      <ul>
+        <li>同一个账号，建筑设计做到 1.2 万粉</li>
+        <li>断更 → 转型 AI 赛道 → 2.6 万粉</li>
+        <li>五个系列：日常分享 / AI时代认真工作 / 建筑转AI / 她在AI时代 / AI时代的真问题</li>
+      </ul>
+    </div>
+    <div class="s3-content-panel" id="panel-career">
+      <div class="s3-career-item">
+        <span class="s3-career-year">2023</span>
+        <span class="s3-career-desc">Fabrie 达人运营</span>
+      </div>
+      <div class="s3-career-item">
+        <span class="s3-career-year">2025</span>
+        <span class="s3-career-desc">虚实传媒 运营主管</span>
+      </div>
+      <div class="s3-career-item">
+        <span class="s3-career-year">2026</span>
+        <span class="s3-career-desc">ListenHub & ColaOS 运营</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     方案 4 — 手风琴展开
+     ═══════════════════════════════════════════ -->
+<div class="section-divider"><span>— 方案 4 · 手风琴展开 —</span></div>
+
+<section class="scheme-section" id="s4">
+  <div class="s4-wrap">
+    <h2 class="s4-title">ESTHER不二<span class="s4-subtitle">三重视角，一个人</span></h2>
+
+    <div class="s4-identity">
+      <span>创作者</span>
+      <span>MCN运营</span>
+      <span>品牌方</span>
+    </div>
+
+    <div class="s4-accordion">
+      <div class="s4-accordion-item">
+        <div class="s4-accordion-header">
+          <h3>引言</h3>
+          <div class="s4-accordion-icon"></div>
+        </div>
+        <div class="s4-accordion-body">
+          <div class="s4-accordion-body-inner">
+            <p>今天的视角比较特殊——我同时坐过<strong>创作者</strong>、<strong>MCN运营</strong>、<strong>品牌方</strong>三把椅子，所以今天讲的不是理论，是我在桌子两边都验证过的东西。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-accordion-item">
+        <div class="s4-accordion-header">
+          <h3>账号成长历程</h3>
+          <div class="s4-accordion-icon"></div>
+        </div>
+        <div class="s4-accordion-body">
+          <div class="s4-accordion-body-inner">
+            <p>同一个账号，建筑设计做到 1.2 万粉</p>
+            <p>断更 → 转型 AI 赛道 → 2.6 万粉</p>
+            <p>五个系列：日常分享 / AI时代认真工作 / 建筑转AI / 她在AI时代 / AI时代的真问题</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-accordion-item">
+        <div class="s4-accordion-header">
+          <h3>职业背景</h3>
+          <div class="s4-accordion-icon"></div>
+        </div>
+        <div class="s4-accordion-body">
+          <div class="s4-accordion-body-inner">
+            <p><strong>2023年</strong> — Fabrie 达人运营</p>
+            <p><strong>2025年</strong> — 虚实传媒 运营主管</p>
+            <p><strong>2026年</strong> — ListenHub & ColaOS 运营</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     方案 5 — 滚动视差
+     ═══════════════════════════════════════════ -->
+<div class="section-divider"><span>— 方案 5 · 滚动视差 —</span></div>
+
+<div id="s5-wrapper">
+  <div class="s5-sticky-title">
+    <h2>ESTHER不二</h2>
+  </div>
+  <div class="s5-content">
+    <div class="s5-quote" id="s5-quote">
+      今天的视角比较特殊——我同时坐过<strong>创作者</strong>、<strong>MCN运营</strong>、<strong>品牌方</strong>三把椅子，所以今天讲的不是理论，是我在桌子两边都验证过的东西。
+    </div>
+
+    <div class="s5-career">
+      <div class="s5-career-item">
+        <span class="s5-career-year">2023</span>
+        <div class="s5-career-text"><strong>Fabrie</strong> 达人运营</div>
+      </div>
+      <div class="s5-career-item">
+        <span class="s5-career-year">2025</span>
+        <div class="s5-career-text"><strong>虚实传媒</strong> 运营主管</div>
+      </div>
+      <div class="s5-career-item">
+        <span class="s5-career-year">2026</span>
+        <div class="s5-career-text"><strong>ListenHub & ColaOS</strong> 运营</div>
+      </div>
+    </div>
+
+    <div class="s5-svg-wrap">
+      <svg viewBox="0 0 500 120" id="s5-svg">
+        <path class="s5-curve" id="s5-path" d="M 20 100 Q 100 90 180 70 Q 260 50 320 45 Q 400 30 480 15" />
+        <circle cx="20" cy="100" r="5" fill="#F4D758" />
+        <circle cx="480" cy="15" r="5" fill="#E84A5F" />
+      </svg>
+      <div class="s5-svg-labels">
+        <span>1.2万粉 · 建筑设计</span>
+        <span>2.6万粉 · AI赛道</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height: 80px; background: #faf6eb;"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// === 方案 1: Typewriter ===
+(function() {
+  const text = '今天的视角比较特殊——我同时坐过创作者、MCN运营、品牌方三把椅子，所以今天讲的不是理论，是我在桌子两边都验证过的东西。';
+  const el = document.getElementById('s1-typewriter');
+  let i = 0;
+  let started = false;
+
+  function type() {
+    if (i < text.length) {
+      const cursor = el.querySelector('.cursor');
+      const span = document.createElement('span');
+      span.textContent = text[i];
+      el.insertBefore(span, cursor);
+      i++;
+      setTimeout(type, 40 + Math.random() * 30);
+    } else {
+      const cursor = el.querySelector('.cursor');
+      if (cursor) cursor.style.display = 'none';
+    }
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !started) {
+      started = true;
+      setTimeout(type, 500);
+    }
+  }, { threshold: 0.3 });
+  obs.observe(el);
+})();
+
+// === 方案 1: Progress bar scroll trigger ===
+(function() {
+  const bar = document.getElementById('s1-progress');
+  let filled = false;
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !filled) {
+      filled = true;
+      bar.style.width = '100%';
+    }
+  }, { threshold: 0.5 });
+  obs.observe(bar.parentElement);
+})();
+
+// === 方案 3: Tabs ===
+(function() {
+  const tabs = document.querySelectorAll('.s3-tab');
+  const panels = document.querySelectorAll('.s3-content-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+})();
+
+// === 方案 4: Accordion ===
+(function() {
+  const items = document.querySelectorAll('.s4-accordion-item');
+  items.forEach(item => {
+    const header = item.querySelector('.s4-accordion-header');
+    header.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      items.forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+})();
+
+// === 方案 5: Quote fade in ===
+(function() {
+  const quote = document.getElementById('s5-quote');
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      quote.classList.add('visible');
+    }
+  }, { threshold: 0.3 });
+  obs.observe(quote);
+})();
+
+// === 方案 5: SVG path animation ===
+(function() {
+  const path = document.getElementById('s5-path');
+  const svg = document.getElementById('s5-svg');
+  const length = path.getTotalLength();
+  path.style.strokeDasharray = length;
+  path.style.strokeDashoffset = length;
+
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      path.classList.add('animated');
+      path.style.strokeDashoffset = '0';
+    }
+  }, { threshold: 0.4 });
+  obs.observe(svg);
+})();
+
+// === NAV active state ===
+(function() {
+  const links = document.querySelectorAll('.nav a');
+  const sections = ['s1', 's2', 's3', 's4', 's5-wrapper'];
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + 120;
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollY) current = id;
+    });
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+})();
+</script>
+</body>
+</html>

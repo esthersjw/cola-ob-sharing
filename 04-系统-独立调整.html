@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 - 我的系统:Cola + Obsidian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,900;1,9..144,400;1,9..144,700;1,9..144,900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #2B7FD8;
+  --blue-deep: #1E5BA8;
+  --yellow: #F4D758;
+  --yellow-soft: #FFF3CD;
+  --red: #E84A5F;
+  --cream: #fefcf6;
+  --cream-dark: #faf6eb;
+  --ink: #1A1A2E;
+  --ink-light: #4A4A5A;
+  --ink-faint: #8A8A9A;
+  --blue-10: rgba(43, 127, 216, 0.1);
+  --yellow-30: rgba(244, 215, 88, 0.3);
+  --red-10: rgba(232, 74, 95, 0.08);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --section-gap: clamp(80px, 12vh, 160px);
+  --block-gap: clamp(40px, 6vw, 80px);
+}
+
+::selection {
+  background: var(--yellow);
+  color: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.8;
+  font-weight: 400;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 4vw, 60px);
+}
+
+/* ===== SECTION BASICS ===== */
+section {
+  padding-top: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}
+
+.bg-cream { background: var(--cream); }
+.bg-warm { background: var(--cream-dark); }
+
+.section-header-block {
+  margin-bottom: clamp(32px, 5vw, 56px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream);
+  padding: 20px 0 16px;
+  margin-left: calc(-1 * clamp(24px, 4vw, 60px));
+  margin-right: calc(-1 * clamp(24px, 4vw, 60px));
+  padding-left: clamp(24px, 4vw, 60px);
+  padding-right: clamp(24px, 4vw, 60px);
+}
+
+.bg-warm .section-header-block {
+  background: var(--cream-dark);
+}
+
+.section-number {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--blue);
+  opacity: 0.3;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.section-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* ===== ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d5 { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===== Section 04: Sticky Sidebar Layout ===== */
+.s4-top {
+  background: white;
+  border-radius: 14px;
+  padding: 40px 48px;
+  margin-bottom: 48px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.s4-top p {
+  color: var(--ink-light);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.s4-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  position: relative;
+}
+.s4-nav {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+.s4-nav-item {
+  display: block;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.s4-nav-item:hover {
+  background: rgba(43,127,216,0.06);
+  color: var(--ink-light);
+}
+.s4-nav-item.active {
+  background: white;
+  color: var(--blue);
+  font-weight: 500;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.s4-nav-item .s4-nav-num {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  margin-right: 8px;
+  opacity: 0.5;
+}
+.s4-panels .s4-panel {
+  background: white;
+  border-radius: 14px;
+  padding: 36px 40px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.s4-panel h4 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+.s4-panel .s4-panel-num {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+.s4-panel p {
+  font-size: 0.92rem;
+  color: var(--ink-light);
+  line-height: 1.8;
+}
+.s4-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.s4-panel ul li {
+  padding-left: 20px;
+  position: relative;
+  color: var(--ink-light);
+  line-height: 1.8;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+.s4-panel ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-size: 0.85rem;
+}
+.s4-panel p strong {
+  color: var(--ink);
+}
+.s4-table-wrap {
+  margin-top: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+.s4-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.s4-table thead {
+  background: var(--cream-dark);
+}
+.s4-table th {
+  text-align: left;
+  padding: 16px 24px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+.s4-table th:first-child { color: var(--ink); }
+.s4-table th:nth-child(2) { color: var(--blue); }
+.s4-table th:last-child { color: var(--ink-faint); }
+.s4-table td {
+  padding: 14px 24px;
+  background: white;
+  border-bottom: 1px solid rgba(26,26,46,0.04);
+  color: var(--ink-light);
+}
+.s4-table tr:last-child td { border-bottom: none; }
+
+/* Section 04: AI compare cards */
+.s4-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+.s4-col {
+  background: white;
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.s4-col h4 {
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.s4-col.s4-can h4 { color: var(--blue); }
+.s4-col.s4-cant h4 { color: var(--red); }
+.s4-col .s4-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 4px 4px 4px 0;
+}
+.s4-col.s4-can .s4-tag {
+  background: rgba(43,127,216,0.08);
+  color: var(--blue);
+}
+.s4-col.s4-cant .s4-tag {
+  background: rgba(232,74,95,0.08);
+  color: var(--red);
+}
+.s4-verdict {
+  text-align: center;
+  margin-top: 32px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: var(--ink-light);
+}
+
+/* Section 04: mobile fallback */
+@media (max-width: 900px) {
+  .s4-body {
+    grid-template-columns: 1fr;
+  }
+  .s4-nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+  .s4-compare {
+    grid-template-columns: 1fr;
+  }
+  .s4-top {
+    padding: 28px 24px;
+  }
+  .s4-panels .s4-panel {
+    padding: 24px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 第四部分:我的系统 Cola + Obsidian ===== -->
+<section class="bg-warm">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <span class="section-number">04</span>
+      <h2 class="section-title">我的系统:Cola + Obsidian</h2>
+    </div>
+
+    <!-- 整体思路 -->
+    <div class="s4-top reveal">
+      <p>Obsidian 是我的大脑外挂--所有内容的底稿、素材、数据、排期都在这里。Cola 是我的协作者--调研、讨论、设计、分析全靠它。</p>
+    </div>
+
+    <!-- Sticky侧栏 + 场景面板 -->
+    <div class="s4-body">
+      <nav class="s4-nav">
+        <a class="s4-nav-item active" href="#s4-p1"><span class="s4-nav-num">01</span>深度调研</a>
+        <a class="s4-nav-item" href="#s4-p2"><span class="s4-nav-num">02</span>Design Skill</a>
+        <a class="s4-nav-item" href="#s4-p3"><span class="s4-nav-num">03</span>内容库管理</a>
+        <a class="s4-nav-item" href="#s4-p4"><span class="s4-nav-num">04</span>广告排期</a>
+        <a class="s4-nav-item" href="#s4-p5"><span class="s4-nav-num">05</span>选题拆解</a>
+        <a class="s4-nav-item" href="#s4-p6"><span class="s4-nav-num">06</span>一鱼多吃</a>
+      </nav>
+
+      <div class="s4-panels">
+        <div class="s4-panel reveal" id="s4-p1">
+          <div class="s4-panel-num">Scene 01</div>
+          <h4>深度调研 + 多轮对话 → 内容产出</h4>
+          <p><strong>流程:</strong></p>
+          <ul>
+            <li>我有一个选题方向</li>
+            <li>先让Cola帮我做深度调研--全网数据、文化背景、争议点、别人怎么讲的</li>
+            <li>看完调研之后,Cola引导我多轮对话--问我真正想表达什么、我的切入角度是什么</li>
+            <li>对话中我的想法逐渐清晰,Cola把我们讨论的结果整理成框架</li>
+            <li>框架确认后写成Markdown,存进Obsidian</li>
+            <li>在Obsidian里继续打磨细节,最终变成口播稿/图文/视频脚本</li>
+          </ul>
+          <p><strong>核心：</strong>Cola不是帮我写稿，是帮我想清楚。最终表达的观点一定是从我嘴里说出来的。</p>
+          <div style="display: flex; gap: 16px; margin-top: 20px;">
+            <img src="./scene01-img1.png" alt="场景一示例1" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+            <img src="./scene01-img2.png" alt="场景一示例2" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+          </div>
+        </div>
+        <div class="s4-panel reveal" id="s4-p2">
+          <div class="s4-panel-num">Scene 02</div>
+          <h4>Design Skill -- 一套完整的视觉产出系统</h4>
+          <p><strong>能做什么:</strong></p>
+          <ul>
+            <li>3:4小红书图文卡片(单张/系列)</li>
+            <li>教程类HTML网页(Sticky侧栏、步骤流程、动效)</li>
+            <li>展示页/作品集网页</li>
+            <li>数据看板/报告HTML</li>
+            <li>演讲展示页(口播用的PPT替代)</li>
+          </ul>
+          <p><strong>流程:</strong></p>
+          <ul>
+            <li>确定内容方向和文案</li>
+            <li>让Cola根据我的Markdown文档生成HTML,基本完成80%</li>
+            <li>如果个别模块不满意,让它针对这个模块再出5个Playground供我选</li>
+            <li>选完替换进正式文件,最终导出PNG或直接推GitHub上线</li>
+          </ul>
+          <p><strong>核心:</strong>强化你的视觉认知,并降低你在展示环节所花费的时间。</p>
+          <p style="margin-top: 12px;"><strong>Github仓库：</strong><a href="https://github.com/esthersjw/esther-design-system" target="_blank" style="color: var(--blue); text-decoration: none; font-family: 'Fira Code', monospace; font-size: 14px;">esthersjw/esther-design-system</a></p>
+          <!-- Design Skill 切换看板 -->
+          <div class="s4-showcase" style="margin-top: 24px;">
+            <div class="s4-showcase-tabs" style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+              <button class="s4-tab active" data-target="sf-tutorial" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: var(--blue); color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">教程网页</button>
+              <button class="s4-tab" data-target="sf-dashboard" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">个人看板</button>
+              <button class="s4-tab" data-target="sf-design" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">Design Skill教程</button>
+              <button class="s4-tab" data-target="sf-cards" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">小红书卡片</button>
+            </div>
+            <div class="s4-showcase-frame" style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 20px rgba(0,0,0,0.06); height: 480px; position: relative; background: #fff;">
+              <iframe id="sf-tutorial" src="./demo-skill-tutorial.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 1; transition: opacity 0.3s;"></iframe>
+              <iframe id="sf-dashboard" src="./demo-personal-dashboard.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s;"></iframe>
+              <iframe id="sf-design" src="./demo-design-skill.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s;"></iframe>
+              <iframe id="sf-cards" src="./demo-design-skill-cards.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s;"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="s4-panel reveal" id="s4-p3">
+          <div class="s4-panel-num">Scene 03</div>
+          <h4>已发内容库管理 + 月度数据分析</h4>
+          <p><strong>流程:</strong></p>
+          <ul>
+            <li>Obsidian里维护一个内容库表格</li>
+            <li>每个月批量通过语音输入法告诉Cola这个月发了哪些东西--包括当时的心情、想法、耗时、数据情况</li>
+            <li>数据相比小红书后台会模糊一些(按五星好评这类标准来打标),但重点是记录心情和上下文</li>
+            <li>记录完后让Cola根据数据库内容和我的心情进行一轮整体分析</li>
+            <li>Cola输出月度复盘报告:哪些方向是对的、接下来该如何调整</li>
+            <li>复盘结果存回Obsidian,下个月的选题策略据此调整</li>
+          </ul>
+          <p><strong>核心:</strong></p>
+          <ul>
+            <li>人负责记录并提供上下文(心情、想法、感受)</li>
+            <li>Cola负责发现规律,并追踪每个月的变化</li>
+          </ul>
+          <div style="display: flex; gap: 16px; margin-top: 20px;">
+            <img src="./scene03-img1.png" alt="场景三示例1" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+            <img src="./scene03-img2.png" alt="场景三示例2" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+          </div>
+        </div>
+        <div class="s4-panel reveal" id="s4-p4">
+          <div class="s4-panel-num">Scene 04</div>
+          <h4>广告排期 + 定时提醒</h4>
+          <p>这个场景解决的问题:商单越来越多之后,很容易忘记哪个品牌什么时候要发、哪个款项还没结算。手动记太容易漏,需要一个自动化的管理和提醒系统。</p>
+          <p><strong>流程:</strong></p>
+          <ul>
+            <li>维护一张广告排期总表(品牌 / 报价 / 返点 / 到手金额 / 发布日期 / 状态)</li>
+            <li>新商单来了告诉Cola,它帮我排进表里并计算返点到手金额</li>
+            <li>发布前几天Cola自动提醒我(不需要我记,它有定时任务)</li>
+            <li>通过维护这张表,我能清楚地知道哪些款项已经结算、哪些内容尚未发布</li>
+            <li>月底Cola汇总当月广告收入</li>
+          </ul>
+          <p><strong>其他定时提醒场景:</strong></p>
+          <ul>
+            <li>每天早上AI行业日报推送--帮我跟踪行业动态,不需要自己刷新闻</li>
+            <li>待办事项提醒(比如"明天要剪视频+准备直播")</li>
+            <li>商单deadline提醒</li>
+          </ul>
+          <p><strong>核心:</strong>不会遗漏任何细节,体验非常好。商业化也需要系统,不是接一单忘一单。</p>
+          <p style="margin-top: 16px; font-size: 13px; color: var(--ink-faint);"><strong>我的广告排期表字段：</strong></p>
+          <div style="margin-top: 8px; margin-bottom: 24px; overflow-x: auto;">
+            <table style="width: 100%; font-size: 12px; border-collapse: collapse; white-space: nowrap;">
+              <tr style="background: var(--cream-dark);">
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">品牌</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">产品</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">渠道</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">报价</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">服务费</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">到手价</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">投流费用</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">实际到手</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">平台</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">形式</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">排期</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">状态</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">是否复投</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">发票</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">Brief</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">脚本</th>
+                <th style="padding: 6px 10px; text-align: left; font-weight: 500; color: var(--ink-light); border-bottom: 1px solid rgba(0,0,0,0.06);">备注</th>
+              </tr>
+            </table>
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 16px;">
+            <img src="./scene04-img1.png" alt="广告排期提醒" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+            <img src="./scene04-img2.png" alt="广告排期示例" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+          </div>
+        </div>
+        <div class="s4-panel reveal" id="s4-p5">
+          <div class="s4-panel-num">Scene 05</div>
+          <h4>选题拆解 + 内容系列化</h4>
+          <p>这个场景解决的问题:有时候有一个很好的素材(一篇文章、一次访谈、一个灵感),但不知道怎么把它变成多条内容。需要一个"拆解→选方向→批量产出"的链路。</p>
+          <p><strong>两种入口:</strong></p>
+          <ul>
+            <li><strong>长内容拆小:</strong>一篇公众号长文或较长的访谈视频,让Cola先出逐字稿,然后拆解出多个较小的选题方向</li>
+            <li><strong>灵感发散:</strong>一个灵感、一次对话,丢给Cola拆成多个内容方向</li>
+          </ul>
+          <p>拆完之后,选感觉最对的方向,再回到Design Skill里让Cola帮我生成一系列相关内容。</p>
+          <p><strong>真实案例:</strong></p>
+          <ul>
+            <li>同事写了一篇Cola 100天的公众号长文 → Cola帮我拆出8个小红书选题方向 → 我选了"地球Online人类观察日志"这个梗 → 直接做成4张系列卡片</li>
+            <li>录了一场直播 → Cola出逐字稿 → 标注了哪些段落适合做切片 → 我选了其中5段做成短视频</li>
+          </ul>
+          <div style="display: flex; gap: 16px; margin-top: 20px;">
+            <img src="./scene05-img3.png" alt="场景五示例3" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+            <img src="./scene05-img4.png" alt="场景五示例4" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 16px;">
+            <img src="./scene05-img1.png" alt="场景五示例1" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+            <img src="./scene05-img2.png" alt="场景五示例2" style="max-width: 48%; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+          </div>
+          <!-- 创始人说图文切换 -->
+          <div style="margin-top: 24px;">
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+              <button class="s5-tab active" data-target="s5f-01" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: var(--blue); color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">创始人说 #01</button>
+              <button class="s5-tab" data-target="s5f-02" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">创始人说 #02</button>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 20px rgba(0,0,0,0.06); height: 480px; position: relative; background: #fff;">
+              <iframe id="s5f-01" src="./demo-founder-01.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 1; transition: opacity 0.3s;"></iframe>
+              <iframe id="s5f-02" src="./demo-founder-02.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s;"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="s4-panel reveal" id="s4-p6">
+          <div class="s4-panel-num">Scene 06</div>
+          <h4>一鱼多吃 -- 一份内容多平台变体</h4>
+          <p><strong>同一份素材,不同平台/不同载体:</strong></p>
+          <ul>
+            <li><strong>逐字稿 → 图文卡片:</strong>录完口播后,让Cola把核心观点抽出来做成3:4小红书图文</li>
+            <li><strong>视频 → 公众号文章:</strong>录完视频后,逐字稿改写成图文版发公众号</li>
+            <li><strong>教程 → 网页 + 卡片 + 视频:</strong>一个教程同时出HTML网页、图文卡片、录屏配音逐字稿</li>
+            <li><strong>个人号 vs 官号:</strong>同一次素材,个人号出人的视角,官号出产品视角</li>
+          </ul>
+          <p><strong>核心:</strong>边际成本降到最低。一次创作,多次发布。</p>
+          <!-- 一鱼多吃展示：小红书卡片 + Design Skill Readme -->
+          <div style="margin-top: 24px;">
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+              <button class="s6-tab active" data-target="s6f-cards" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: var(--blue); color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">小红书卡片</button>
+              <button class="s6-tab" data-target="s6f-readme" style="padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;">Design Skill Readme</button>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 20px rgba(0,0,0,0.06); height: 480px; position: relative; background: #fff;">
+              <iframe id="s6f-cards" src="./demo-design-skill-cards.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 1; transition: opacity 0.3s;"></iframe>
+              <iframe id="s6f-readme" src="./demo-readme-tutorial.html" style="width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s;"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 总结表格 -->
+    <div class="s4-table-wrap reveal">
+      <table class="s4-table">
+        <thead>
+          <tr>
+            <th>环节</th>
+            <th>Cola做什么</th>
+            <th>Obsidian做什么</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>调研</td><td>深度信息搜集</td><td>存调研报告</td></tr>
+          <tr><td>选题</td><td>拆解灵感→多方向</td><td>存选题库</td></tr>
+          <tr><td>框架</td><td>引导对话→整理结构</td><td>存底稿/框架</td></tr>
+          <tr><td>设计</td><td>出变体→迭代→导出(图文+网页+教程)</td><td>-</td></tr>
+          <tr><td>管理</td><td>更新表格/定时提醒</td><td>存内容库/排期表</td></tr>
+          <tr><td>分析</td><td>月度数据分析/复盘</td><td>存复盘报告</td></tr>
+          <tr><td>切片</td><td>出逐字稿→标注切点</td><td>存切片清单</td></tr>
+          <tr><td>一鱼多吃</td><td>拆成多平台变体</td><td>存各版本底稿</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AI能做 vs 不能做 对比 -->
+    <div class="s4-compare reveal">
+      <div class="s4-col s4-can">
+        <h4>AI 能做(执行层)</h4>
+        <span class="s4-tag">深度调研</span>
+        <span class="s4-tag">整理结构</span>
+        <span class="s4-tag">视觉执行</span>
+        <span class="s4-tag">批量产出</span>
+        <span class="s4-tag">数据分析</span>
+        <span class="s4-tag">格式转换</span>
+        <span class="s4-tag">行政工作</span>
+      </div>
+      <div class="s4-col s4-cant">
+        <h4>AI 不能做(决策层)</h4>
+        <span class="s4-tag">判断什么值得说</span>
+        <span class="s4-tag">决定审美方向</span>
+        <span class="s4-tag">感受和情绪</span>
+        <span class="s4-tag">价值观和立场</span>
+
+      </div>
+    </div>
+
+    <p class="s4-verdict reveal">AI是执行层的极致效率工具,但决策层永远是你的。它帮你做得更快,但不能替你想清楚。</p>
+
+  </div>
+</section>
+
+<script>
+// Scroll reveal with IntersectionObserver
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// === Section 04: Sticky sidebar nav highlighting ===
+(function() {
+  const navItems = document.querySelectorAll('.s4-nav-item');
+  const panels = document.querySelectorAll('.s4-panel');
+  if (!navItems.length || !panels.length) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+
+  panels.forEach(panel => obs.observe(panel));
+})();
+
+// === Scene 06: One-to-many tab switching ===
+(function() {
+  const tabs = document.querySelectorAll('.s6-tab');
+  if (!tabs.length) return;
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.target;
+      tabs.forEach(t => {
+        t.style.background = 'transparent';
+        t.style.color = 'var(--blue)';
+      });
+      tab.style.background = 'var(--blue)';
+      tab.style.color = '#fff';
+      document.querySelectorAll('#s6f-cards, #s6f-readme').forEach(f => {
+        if (f.id === target) {
+          f.style.opacity = '1';
+          f.style.pointerEvents = 'auto';
+        } else {
+          f.style.opacity = '0';
+          f.style.pointerEvents = 'none';
+        }
+      });
+    });
+  });
+})();
+
+// === Scene 05: Founder cards tab switching ===
+(function() {
+  const tabs = document.querySelectorAll('.s5-tab');
+  if (!tabs.length) return;
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.target;
+      tabs.forEach(t => {
+        t.style.background = 'transparent';
+        t.style.color = 'var(--blue)';
+      });
+      tab.style.background = 'var(--blue)';
+      tab.style.color = '#fff';
+      document.querySelectorAll('#s5f-01, #s5f-02').forEach(f => {
+        if (f.id === target) {
+          f.style.opacity = '1';
+          f.style.pointerEvents = 'auto';
+        } else {
+          f.style.opacity = '0';
+          f.style.pointerEvents = 'none';
+        }
+      });
+    });
+  });
+})();
+
+// === Scene 02: Design Skill showcase tab switching ===
+(function() {
+  const tabs = document.querySelectorAll('.s4-tab');
+  const frames = document.querySelectorAll('.s4-showcase-frame iframe');
+  if (!tabs.length) return;
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.target;
+      tabs.forEach(t => {
+        t.style.background = 'transparent';
+        t.style.color = 'var(--blue)';
+      });
+      tab.style.background = 'var(--blue)';
+      tab.style.color = '#fff';
+      frames.forEach(f => {
+        if (f.id === target) {
+          f.style.opacity = '1';
+          f.style.pointerEvents = 'auto';
+        } else {
+          f.style.opacity = '0';
+          f.style.pointerEvents = 'none';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
